@@ -1,0 +1,105 @@
+MPASM 01.40 Released          ABSDATA.ASM   11-5-1997  16:53:37         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001         
+                    00002 ;ERRORLEVEL -302
+                    00003 ;      ABS-1 AUDIO BIT spitter
+                    00004         #INCLUDE "MEMORY.INC"
+                    00001         LIST
+                    00002 ; MEMORY.INC  Standard Header File, Version 1.00    Microchip Technology, Inc.
+Message[301]: MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+                    00209         LIST
+                    00005         LIST    P=EEPROM8
+                    00006 
+                    00007 ;-----------------------------------------
+                    00008 ;       48KHZ SAMPLE RATE
+                    00009 ;       400HZ TONE, 120 SAMPLES
+                    00010 ;       0dBFS LEVEL
+                    00011 ;       B IN PHASE
+                    00012         
+0000                00013         ORG 0
+                    00014 ;-----------------------------------------
+                    00015 
+Warning[202]: Argument out of range.  Least significant bits used.
+0000 15             00016         DATA 0X10B515
+                    00017 
+                    00018         END
+MPASM 01.40 Released          ABSDATA.ASM   11-5-1997  16:53:37         PAGE  2
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_24AA01                           H'007F'
+_24AA02                           H'00FF'
+_24AA04                           H'01FF'
+_24AA08                           H'03FF'
+_24AA16                           H'07FF'
+_24AA164                          H'07FF'
+_24AA174                          H'07FF'
+_24AA32                           H'0FFF'
+_24AA65                           H'1FFF'
+_24C01A                           H'007F'
+_24C02A                           H'00FF'
+_24C04A                           H'01FF'
+_24C08B                           H'03FF'
+_24C16B                           H'07FF'
+_24C32                            H'0FFF'
+_24C65                            H'1FFF'
+_24FC16                           H'07FF'
+_24FC32                           H'0FFF'
+_24FC65                           H'1FFF'
+_24LC01B                          H'007F'
+_24LC02B                          H'00FF'
+_24LC04B                          H'01FF'
+_24LC08B                          H'03FF'
+_24LC164                          H'07FF'
+_24LC16B                          H'07FF'
+_24LC174                          H'07FF'
+_24LC21                           H'007F'
+_24LC32                           H'0FFF'
+_24LC65                           H'1FFF'
+_24LCS21                          H'007F'
+_59C11                            H'007F'
+_85C72                            H'007F'
+_85C82                            H'00FF'
+_85C92                            H'01FF'
+_93AA46                           H'007F'
+_93AA56                           H'00FF'
+_93AA66                           H'01FF'
+_93AA76                           H'03FF'
+_93AA86                           H'07FF'
+_93C06                            H'001F'
+_93C46                            H'007F'
+_93LC46                           H'007F'
+_93LC46B                          H'007F'
+_93LC56                           H'00FF'
+_93LC56B                          H'00FF'
+_93LC66                           H'01FF'
+_93LC66B                          H'01FF'
+_93LC76B                          H'03FF'
+_93LC86B                          H'07FF'
+_93LCS56                          H'00FF'
+_93LCS66                          H'01FF'
+__EEPROM8                         00000001
+MPASM 01.40 Released          ABSDATA.ASM   11-5-1997  16:53:37         PAGE  3
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+
+
+All other memory blocks unused.
+
+Memory Bytes Used:     0
+Memory Bytes Free:   128
+
+
+Errors   :     0
+Warnings :     1 reported,     0 suppressed
+Messages :     1 reported,     0 suppressed
+
+

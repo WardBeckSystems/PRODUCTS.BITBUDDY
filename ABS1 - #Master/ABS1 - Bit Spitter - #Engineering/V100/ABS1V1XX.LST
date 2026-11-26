@@ -1,0 +1,1074 @@
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001         ERRORLEVEL -302
+                    00002 ;      ABB-1 AUDIO BIT BUDDY
+                    00003 ; V1.01 IN THIS REVISION THE BIT SPITTER WILL TOGGLE 
+                    00004 ; CRYSTAL SEMICONDUCTOR CHIP ON AND OFF UNTIL A LOCK IS
+                    00005 ; DETECTED.
+                    00006 
+                    00007         LIST    P=16C73A
+                    00008         #INCLUDE "P16C73A.INC"
+                    00001         LIST
+                    00002 ; P16C73A.INC  Standard Header File, Version 1.02    Microchip Technology, Inc.
+                    00309         LIST
+                    00009 
+                    00010 ;************ CPU CONTROL MACROS **********
+                    00011 
+                    00012 BANK0   MACRO
+                    00013         BCF STATUS,5
+                    00014         ENDM
+                    00015 
+                    00016 BANK1   MACRO
+                    00017         BSF STATUS,5
+                    00018         ENDM
+                    00019 
+  0000004F          00020 BINIT   EQU 0X4F
+                    00021 
+                    00022 ;*************  BANK0  RAM *****************
+0020                00023         ORG 20H         ;BANK0 MEMORY 
+                    00024 
+0020                00025 MUX1    RES 1   ;HOLDS MUX STATUS
+0021                00026 DIS0    RES 1   ;MUX DISPLAY 0
+0022                00027 DIS1    RES 1   ;MUX DISPLAY 1
+0023                00028 SCAN0   RES 1   ;STORES PB INPUTS AND HOLDS FOR DEBOUNCE
+0024                00029 SCAN1   RES 1
+                    00030 
+0025                00031 DBCOUNT         RES 1   ;Debounce counter
+0026                00032 HC4094          RES 1   ;Shift register output
+0027                00033 DELAY1          RES 1   ;TEMP REG FOR DELAY ROUTINES
+0028                00034 DELAY2          RES 1   ;TEMP REG FOR DELAY ROUTINES
+0029                00035 SHIFT_COUNT     RES 1   ;Shifting output routine
+002A                00036 SFT_REG         RES 1   ;Register used in the shifting routine
+002B                00037 CYC_CNT         RES 1   ;Counter used in toggling the B channel
+002C                00038 CYC_FLG         RES 1   ;Flag used in toggling the B channel
+002D                00039 CYC_CNT1        RES 1   ;extra counter in toggling the B channel
+002E                00040 LGHT_CNT        RES 1   ;Counter used in multiplexing the lights
+002F                00041 BOFF_REG        RES 1   ;KEeps value of CYCLE and INVERT
+0030                00042 CHNG_FLAG       RES 1   ;Flag for changing level
+0031                00043 CHNG_COUNT1     RES 1   ;counter for changing level and frequency
+0032                00044 CHNG_COUNT2     RES 1   ;counter for changing level
+0033                00045 CHNG_COUNT3     RES 1   ;counter for changing frequency
+0034                00046 LOCK_COUNT      RES 1   ;counter for the lock
+0035                00047 LOCK_FLAG       RES 1   ;flag for no_lock,0
+                    00048 ;***************  RESET  ****************************
+0000                00049         ORG 0
+0000 2005           00050 RESET   CALL INIT
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0001 2841           00051         GOTO MAIN
+                    00052 
+                    00053 ;*************  INTERRUPTS  *************************
+0004                00054         ORG 4H
+0004 0009           00055         RETFIE
+                    00056 
+                    00057 ;************** INIT  ******************************
+                    00058 
+0005                00059 INIT
+0005 30FF           00060         MOVLW   0XFF            ; initialize the delay
+0006 00A8           00061         MOVWF   DELAY2
+0007 2203           00062         CALL    DELAY   
+                    00063         BANK1
+0008 1683               M         BSF STATUS,5
+0009 1381           00064         BCF     OPTION_REG,7    ;ENABLE PORT B WEAK PULL-UPS
+000A 0187           00065         CLRF    TRISC
+000B 151F           00066         BSF     ADCON1,PCFG2    ;porta is digital i/o
+000C 149F           00067         BSF     ADCON1,PCFG1
+000D 303E           00068         MOVLW   0X3E            ;Setting direction of PORTA
+000E 0085           00069         MOVWF   TRISA
+                    00070         BANK0
+000F 1283               M         BCF STATUS,5
+0010 3070           00071         MOVLW   0X70            ;Setting value to PORTC
+0011 0087           00072         MOVWF   PORTC
+0012 0186           00073         CLRF    PORTB           ;Setting value to PORTB
+0013 3082           00074         MOVLW   0X82            ;initial startup display
+0014 00A2           00075         MOVWF   DIS1            ; 1kHz, 48 kHz, and lvl off
+0015 3040           00076         MOVLW   0X40            
+0016 00A1           00077         MOVWF   DIS0
+0017 20C8           00078         CALL    LVL0            ;initializing level settings
+0018 20EB           00079         CALL    SR48            ;initializing frequency settings
+0019 30FF           00080         MOVLW 0XFF
+001A 00B1           00081         MOVWF CHNG_COUNT1
+001B 3007           00082         MOVLW 0X07
+001C 00B2           00083         MOVWF CHNG_COUNT2
+001D 3001           00084         MOVLW 0X01
+001E 00B3           00085         MOVWF CHNG_COUNT3
+001F 01B0           00086         CLRF    CHNG_FLAG
+0020 14B0           00087         BSF CHNG_FLAG,1
+0021 14A6           00088         BSF HC4094,1    ;sr0
+0022 15A6           00089         BSF HC4094,3    ;sr1
+0023 16A6           00090         BSF HC4094,5    ;fo
+0024 1526           00091         BSF HC4094,2    ;f1
+0025 01A5           00092         CLRF    DBCOUNT         ;initializing debouncing count
+0026 01A4           00093         CLRF    SCAN1           ;initializing debouncing registers
+0027 01A3           00094         CLRF    SCAN0
+0028 01A0           00095         CLRF    MUX1            ;initializing multplexing register
+0029 01AB           00096         CLRF    CYC_CNT ;initializing cycle count
+002A 01AC           00097         CLRF    CYC_FLG         ;initializing cycle flag
+002B 01AF           00098         CLRF    BOFF_REG
+002C 01B5           00099         CLRF    LOCK_FLAG
+002D 3020           00100         MOVLW   0X20
+002E 00B4           00101         MOVWF   LOCK_COUNT
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+002F 3010           00102         MOVLW   0X10            ;initializing display light count
+0030 00AE           00103         MOVWF   LGHT_CNT
+0031 3007           00104         MOVLW   0X07            ;initializing cycle count
+0032 00AD           00105         MOVWF   CYC_CNT1
+0033 0008           00106         RETURN
+                    00107 
+                    00108 ;*******************************************************
+                    00109 ; Re Initialization Subroutine  
+                    00110 ;*******************************************************
+                    00111 RE_INT  BANK1
+0034 1683               M         BSF STATUS,5
+0035 1381           00112         BCF     OPTION_REG,7    ;ENABLE PORT B WEAK PULL-UPS
+0036 0187           00113         CLRF    TRISC
+0037 151F           00114         BSF     ADCON1,PCFG2    ;porta is digital i/o
+0038 149F           00115         BSF     ADCON1,PCFG1
+0039 303E           00116         MOVLW   0X3E            ;Setting direction of PORTA
+003A 0085           00117         MOVWF   TRISA
+                    00118         BANK0
+003B 1283               M         BCF STATUS,5
+003C 0008           00119         RETURN
+                    00120 
+                    00121 ;*******************************************************
+                    00122 ;DELAY ROUNTINE : Software delay
+                    00123 ;*******************************************************
+003D                00124 DELVIS  
+003D 3001           00125         MOVLW 0X01
+003E 00A8           00126         MOVWF DELAY2
+003F 2203           00127         CALL DELAY
+0040 0008           00128         RETURN
+                    00129 
+                    00130 ;**************  MAIN  **************************************
+                    00131 ;       sample rate                     level
+                    00132 ;       sr1   sr0                       f1      f0
+                    00133 ;       0       0       48k             0       0       0dbfs
+                    00134 ;       0       1       44k             0       1       -12
+                    00135 ;       1       0       32k             1       0       -20
+                    00136 ;       1       1       ext             1       1       off
+                    00137 ;************************************************************
+0041 0064           00138 MAIN    CLRWDT
+0042 2034           00139         CALL RE_INT
+0043 2051           00140         CALL SCAN       ; SCANNING ROUTINE
+0044 205B           00141         CALL MUX        ; DISPLAY ROUTINE
+0045 2081           00142         CALL BOUNCE     ; DEBOUNCING ROUTINE
+0046 20A2           00143         CALL PROCESS    ; DISPLAY SETUP ROUTINE
+0047 2135           00144         CALL CHNG_FREQ  ; Change frequency after delay
+0048 2150           00145         CALL CHNG_LVL   ; Change level after delay
+0049 203D           00146         CALL DELVIS     ; DELAY ROUTINE
+004A 2168           00147         CALL REFRESH    ; SHIFT REG REFRESH ROUTINE
+004B 2192           00148         CALL SFT_OUT    ; SHIFT OUT ROUTINE
+004C 21A5           00149         CALL EXT_LOCK   ; EXTERNAL LOCK ROUTINE
+004D 21D0           00150         CALL EXT_FREQ   ; EXTERNAL FREQUENCY ROUTINE
+004E 21FC           00151         CALL EXT_SETUP
+004F 21C7           00152         CALL UNLOCK
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0050 2841           00153         GOTO MAIN
+                    00154 
+                    00155 ;**********************************************************
+                    00156 ; SCANNING ROUTINE : Check which buttons have been pressed
+                    00157 ;**********************************************************
+0051 1707           00158 SCAN    BSF     PORTC,6 ; Disable write outputs
+0052 1687           00159         BSF     PORTC,5 ;
+0053 1207           00160         BCF     PORTC,4 ; Enable read
+                    00161         BANK1
+0054 1683               M         BSF STATUS,5
+0055 30FF           00162         MOVLW 0XFF      ; Set PORTB as inputs
+0056 0086           00163         MOVWF TRISB
+                    00164         BANK0
+0057 1283               M         BCF STATUS,5
+0058 0806           00165         MOVF PORTB,W    ; Read PORTB to see what buttons
+0059 00A3           00166         MOVWF SCAN0     ; are pressed
+005A 0008           00167         RETURN
+                    00168 
+                    00169 ;*************************************************************
+                    00170 ; DISPLAY ROUTINE: Multiplex "dis0" and "dis1" to the display.
+                    00171 ;*************************************************************
+                    00172 MUX     BANK1
+005B 1683               M         BSF STATUS,5
+005C 0186           00173         CLRF TRISB      ; Set PORTB as an output.
+                    00174         BANK0
+005D 1283               M         BCF STATUS,5
+005E 0186           00175         CLRF PORTB
+005F 1607           00176         BSF PORTC,4     ; Read line is high and inactive.
+0060 1BA0           00177         BTFSC MUX1,7    ; Testing the flag to determine which
+0061 286E           00178         GOTO MUXDIS1    ; which display is to be outputted.
+0062 1307           00179         BCF PORTC,6     ; Write line 0 is low,and active.
+0063 1687           00180         BSF PORTC,5     ; Write line 1 is high and inactive.
+0064 0821           00181         MOVF DIS0,W     ; Outputing "dis0".
+0065 0086           00182         MOVWF PORTB     ;
+0066 17A0           00183         BSF MUX1,7      ; Reset the flag.
+0067 1920           00184         BTFSC MUX1,2    ; Second flag check to unbrighten 
+0068 0008           00185         RETURN          ; certain LEDs.
+0069 1186           00186         BCF PORTB,3
+006A 1286           00187         BCF PORTB,5
+006B 1306           00188         BCF PORTB,6
+006C 1386           00189         BCF PORTB,7
+006D 0008           00190         RETURN
+006E 1707           00191 MUXDIS1 BSF PORTC,6     ; Write line 0 is high and inactive.    
+006F 1287           00192         BCF PORTC,5     ; Write line 1 is low and active.
+0070 0822           00193         MOVF DIS1,W     ; Outputtin "dis1".
+0071 0086           00194         MOVWF PORTB
+0072 13A0           00195         BCF MUX1,7      ; Reset the flag.
+0073 1920           00196         BTFSC MUX1,2    ; Second flag check to unbrighten
+0074 287F           00197         GOTO LIGHT      ; certian LEDS
+0075 1186           00198         BCF PORTB,3
+0076 1286           00199         BCF PORTB,5
+0077 1306           00200         BCF PORTB,6
+0078 1386           00201         BCF PORTB,7
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+Message[305]: Using default destination of 1 (file).
+0079 0BAE           00202         DECFSZ LGHT_CNT ; Amount of time per cycle the bright  
+007A 0008           00203         RETURN          ; LEDs are on is determined here.
+007B 1520           00204         BSF MUX1,2
+007C 3010           00205         MOVLW 0X10
+007D 00AE           00206         MOVWF LGHT_CNT
+007E 0008           00207         RETURN
+007F 1120           00208 LIGHT   BCF MUX1,2
+0080 0008           00209         RETURN
+                    00210 
+                    00211 ;************************************************************
+                    00212 ;DEBOUNCE ROUTINE: Check for valid press or release of button
+                    00213 ;************************************************************
+0081 1820           00214 BOUNCE  BTFSC MUX1,0    ; Testing for pressing or release.
+0082 2896           00215         GOTO BOUNCE1    ; Waiting for release.
+0083 30FF           00216         MOVLW 0XFF      ; Testing if button was pressed.
+0084 0223           00217         SUBWF SCAN0,W   ;
+0085 1903           00218         BTFSC STATUS,Z
+0086 0008           00219         RETURN
+0087 0823           00220         MOVF SCAN0,W    ; Check if is the same as last button
+0088 0224           00221         SUBWF SCAN1,W   ; pressed.
+0089 1D03           00222         BTFSS STATUS,Z  ; Will be zero if the same.
+008A 2892           00223         GOTO BOUNCE2    ; If not zero goto bounce2.
+008B 0AA5           00224         INCF DBCOUNT,F  ; Increment debounce counter.
+008C 1EA5           00225         BTFSS DBCOUNT,5
+008D 0008           00226         RETURN
+008E 1420           00227         BSF MUX1,0      ; Closure detected.
+008F 14A0           00228         BSF MUX1,1      ; Go into PROCESS.
+0090 01A5           00229         CLRF DBCOUNT
+0091 0008           00230         RETURN
+0092 01A5           00231 BOUNCE2 CLRF DBCOUNT    ; Restart debounce.
+0093 0823           00232         MOVF SCAN0,W
+0094 00A4           00233         MOVWF SCAN1
+0095 0008           00234         RETURN
+0096 30FF           00235 BOUNCE1 MOVLW 0XFF      ; Debounce release.
+0097 0223           00236         SUBWF SCAN0,W
+0098 1D03           00237         BTFSS STATUS,Z  ; Will be zero if button is released.
+0099 28A0           00238         GOTO BOUNCE3
+009A 0AA5           00239         INCF DBCOUNT,F
+009B 1F25           00240         BTFSS DBCOUNT,6
+009C 0008           00241         RETURN
+009D 1FA5           00242         BTFSS DBCOUNT,7
+009E 0008           00243         RETURN
+009F 1020           00244         BCF MUX1,0      ; Enable flag for pbs.
+00A0 01A5           00245 BOUNCE3 CLRF DBCOUNT    ; Restart debounce release.
+00A1 0008           00246         RETURN
+                    00247 
+                    00248 ;************************************************************
+                    00249 ;DISPLAY SETUP: Setup the display if a button is pressed
+                    00250 ;************************************************************
+00A2 1CA0           00251 PROCESS BTFSS MUX1,1    ; Test if a button has been pressed.
+00A3 0008           00252         RETURN
+00A4 10A0           00253         BCF MUX1,1      ; Reset flag.
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00A5 1E23           00254         BTFSS SCAN0,4   ; Check if LVL button pressed.
+00A6 28B6           00255         GOTO LVL
+00A7 1F23           00256         BTFSS SCAN0,6   ; Check if SRATE button pressed.
+00A8 28D7           00257         GOTO SRATE
+00A9 1DA3           00258         BTFSS SCAN0,3   ; Check is CYCLE button pressed.
+00AA 2925           00259         GOTO CYCLE
+00AB 1CA3           00260         BTFSS SCAN0,1   ; Check is 1k button pressed.
+00AC 290E           00261         GOTO FREQ1000
+00AD 1D23           00262         BTFSS SCAN0,2   ; Check if INVERT button pressed.
+00AE 2911           00263         GOTO INVERT
+00AF 1C23           00264         BTFSS SCAN0,0   ; Check if 400 Hz button pressed.
+00B0 291C           00265         GOTO FREQ400
+00B1 1FA3           00266         BTFSS SCAN0,7   ; Check if B OFF button pressed.
+00B2 292D           00267         GOTO B_OFF
+00B3 1EA3           00268         BTFSS SCAN0,5   ; Check if INVALID button pressed.
+00B4 291F           00269         GOTO INVALID
+00B5 0008           00270         RETURN
+00B6 16A6           00271 LVL     BSF HC4094,5    ;fo
+00B7 1526           00272         BSF HC4094,2    ;f1
+00B8 30FF           00273         MOVLW 0XFF
+00B9 00B1           00274         MOVWF CHNG_COUNT1
+00BA 3007           00275         MOVLW 0X07
+00BB 00B2           00276         MOVWF CHNG_COUNT2
+00BC 1430           00277         BSF CHNG_FLAG,0
+00BD 19A1           00278         BTFSC DIS0,3    ; Is it currently '0dbfs'.
+00BE 28C8           00279         GOTO LVL0       ; Yes.
+00BF 1BA1           00280         BTFSC DIS0,7    ; Is it currently '-20'.
+00C0 28CD           00281         GOTO LVL20      ; Yes.
+00C1 1AA1           00282         BTFSC DIS0,5    ; Is it currently '-12'.
+00C2 28D2           00283         GOTO LVL12      ; Yes.
+                    00284 ; Must be off, next state is -20.
+00C3 17A1           00285         BSF DIS0,7      ;-20
+00C4 12A1           00286         BCF DIS0,5      ;-12
+00C5 11A1           00287         BCF DIS0,3      ;0dbfs
+00C6 1321           00288         BCF DIS0,6      ;off
+00C7 0008           00289         RETURN
+00C8 13A1           00290 LVL0    BCF DIS0,7      ;-20
+00C9 12A1           00291         BCF DIS0,5      ;-12
+00CA 11A1           00292         BCF DIS0,3      ;0dbfs
+00CB 1721           00293         BSF DIS0,6      ;off
+00CC 0008           00294         RETURN
+00CD 13A1           00295 LVL20   BCF DIS0,7      ;-20
+00CE 16A1           00296         BSF DIS0,5      ;-12
+00CF 11A1           00297         BCF DIS0,3      ;0dbfs
+00D0 1321           00298         BCF DIS0,6      ;off
+00D1 0008           00299         RETURN
+00D2 13A1           00300 LVL12   BCF DIS0,7      ;-20
+00D3 12A1           00301         BCF DIS0,5      ;-12
+00D4 15A1           00302         BSF DIS0,3      ;0dbfs
+00D5 1321           00303         BCF DIS0,6      ;off
+00D6 0008           00304         RETURN
+00D7 30FF           00305 SRATE   MOVLW 0XFF
+00D8 00B1           00306         MOVWF CHNG_COUNT1
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00D9 3007           00307         MOVLW 0X07
+00DA 00B2           00308         MOVWF CHNG_COUNT2
+00DB 3001           00309         MOVLW 0X01
+00DC 00B3           00310         MOVWF CHNG_COUNT3
+00DD 14B0           00311         BSF CHNG_FLAG,1
+00DE 1030           00312         BCF CHNG_FLAG,0
+00DF 14A6           00313         BSF HC4094,1    ;sr0
+00E0 15A6           00314         BSF HC4094,3    ;sr1
+00E1 16A6           00315         BSF HC4094,5    ;fo
+00E2 1526           00316         BSF HC4094,2    ;f1
+00E3 19A2           00317         BTFSC DIS1,3    ;is it currently 'EXT'
+00E4 28EB           00318         GOTO SR48
+00E5 1B22           00319         BTFSC DIS1,6    ;is it currently '48'
+00E6 28F6           00320         GOTO SR44       ;yes
+00E7 1BA2           00321         BTFSC DIS1,7    ;is it currently '44'
+00E8 28FD           00322         GOTO SR32       ;yes
+00E9 1AA2           00323         BTFSC DIS1,5    ;is it currently '32'
+00EA 2904           00324         GOTO SREXT      ;yes
+00EB 1722           00325 SR48    BSF DIS1,6      ;48
+00EC 13A2           00326         BCF DIS1,7      ;44
+00ED 12A2           00327         BCF DIS1,5      ;32
+00EE 11A2           00328         BCF DIS1,3      ;ext
+00EF 1222           00329         BCF DIS1,4      ;LOCK
+00F0 13A6           00330         BCF HC4094,7    ;clear ext ref enable
+00F1 1035           00331         BCF LOCK_FLAG,0 ;clear lock flag
+00F2 3020           00332         MOVLW   0X20
+00F3 00B4           00333         MOVWF   LOCK_COUNT
+00F4 1405           00334         BSF PORTA,0
+00F5 0008           00335         RETURN  
+00F6 1322           00336 SR44    BCF DIS1,6      ;48
+00F7 17A2           00337         BSF DIS1,7      ;44
+00F8 12A2           00338         BCF DIS1,5      ;32
+00F9 11A2           00339         BCF DIS1,3      ;ext
+00FA 1222           00340         BCF DIS1,4      ;LOCK
+00FB 1405           00341         BSF PORTA,0
+00FC 0008           00342         RETURN  
+00FD 1322           00343 SR32    BCF DIS1,6      ;48
+00FE 13A2           00344         BCF DIS1,7      ;44
+00FF 16A2           00345         BSF DIS1,5      ;32
+0100 11A2           00346         BCF DIS1,3      ;ext
+0101 1222           00347         BCF DIS1,4      ;LOCK
+0102 1405           00348         BSF PORTA,0
+0103 0008           00349         RETURN  
+0104 1322           00350 SREXT   BCF DIS1,6
+0105 13A2           00351         BCF DIS1,7
+0106 12A2           00352         BCF DIS1,5
+0107 15A2           00353         BSF DIS1,3
+0108 1005           00354         BCF PORTA,0
+0109 10B0           00355         BCF CHNG_FLAG,1
+010A 1030           00356         BCF CHNG_FLAG,0
+010B 3020           00357         MOVLW   0X20
+010C 00B4           00358         MOVWF   LOCK_COUNT
+010D 0008           00359         RETURN
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+010E 14A2           00360 FREQ1000        BSF DIS1,1 ;set 1K LED
+010F 1022           00361         BCF DIS1,0      ; unset 400 Hz LED
+0110 0008           00362         RETURN
+0111 1C21           00363 INVERT  BTFSS DIS0,0    ;set INVERT LED
+0112 2916           00364         GOTO INV0
+0113 1021           00365         BCF DIS0,0
+0114 10AF           00366         BCF BOFF_REG,1
+0115 0008           00367         RETURN
+0116 1421           00368 INV0    BSF DIS0,0
+0117 14AF           00369         BSF BOFF_REG,1
+0118 1921           00370         BTFSC DIS0,2
+0119 102F           00371         BCF BOFF_REG,0
+011A 1121           00372         BCF DIS0,2
+011B 0008           00373         RETURN
+011C 10A2           00374 FREQ400 BCF DIS1,1      ;Set 400 Hz LED
+011D 1422           00375         BSF DIS1,0
+011E 0008           00376         RETURN
+011F 1D22           00377 INVALID BTFSS DIS1,2    ;Set INVALID LED
+0120 2923           00378         GOTO VAL0       
+0121 1122           00379         BCF DIS1,2
+0122 1922           00380         BTFSC DIS1,2
+0123 1522           00381 VAL0    BSF DIS1,2
+0124 0008           00382         RETURN
+0125 1CA1           00383 CYCLE   BTFSS DIS0,1    ;Set CYCLE LED
+0126 292A           00384         GOTO ON_CYC
+0127 10A1           00385         BCF DIS0,1
+0128 1121           00386         BCF DIS0,2
+0129 0008           00387         RETURN
+012A 14A1           00388 ON_CYC  BSF DIS0,1
+012B 1121           00389         BCF DIS0,2
+012C 0008           00390         RETURN
+012D 1D21           00391 B_OFF   BTFSS DIS0,2    ;Set B OFF LED
+012E 2931           00392         GOTO OFF_B
+012F 1121           00393         BCF DIS0,2
+0130 0008           00394         RETURN
+0131 1521           00395 OFF_B   BSF DIS0,2
+0132 1021           00396         BCF DIS0,0
+0133 10A1           00397         BCF DIS0,1
+0134 0008           00398         RETURN  
+                    00399 ;*********************************************************
+                    00400 ; CHANGE SAMPLING RATE AFTER A DELAY
+                    00401 ;*********************************************************
+0135 1CB0           00402 CHNG_FREQ       BTFSS CHNG_FLAG,1
+0136 0008           00403                 RETURN
+Message[305]: Using default destination of 1 (file).
+0137 0BB1           00404                 DECFSZ CHNG_COUNT1
+0138 0008           00405                 RETURN
+0139 30FF           00406                 MOVLW 0XFF
+013A 00B1           00407                 MOVWF CHNG_COUNT1
+Message[305]: Using default destination of 1 (file).
+013B 0BB3           00408                 DECFSZ CHNG_COUNT3
+013C 0008           00409                 RETURN
+013D 3007           00410                 MOVLW 0X07
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+013E 00B2           00411                 MOVWF CHNG_COUNT2
+013F 1430           00412                 BSF CHNG_FLAG,0
+0140 10B0           00413                 BCF CHNG_FLAG,1
+0141 1F22           00414                 BTFSS DIS1,6
+0142 2946           00415                 GOTO NXT_FREQ
+0143 10A6           00416                 BCF HC4094,1    ;sr0    48kHz
+0144 11A6           00417                 BCF HC4094,3    ;sr1
+0145 0008           00418                 RETURN
+0146 1EA2           00419 NXT_FREQ        BTFSS DIS1,5
+0147 294B           00420                 GOTO NXT_FREQ0
+0148 10A6           00421                 BCF HC4094,1    ;sr0    32kHz
+0149 15A6           00422                 BSF HC4094,3    ;sr1
+014A 0008           00423                 RETURN
+014B 1FA2           00424 NXT_FREQ0       BTFSS DIS1,7
+014C 0008           00425                 RETURN
+014D 14A6           00426                 BSF HC4094,1    ;sr0    44.1kHz
+014E 11A6           00427                 BCF HC4094,3    ;sr1
+014F 0008           00428                 RETURN
+                    00429 
+                    00430 ;*********************************************************
+                    00431 ; CHANGE LEVEL AFTER A DELAY
+                    00432 ;*********************************************************
+0150 1C30           00433 CHNG_LVL        BTFSS CHNG_FLAG,0
+0151 0008           00434                 RETURN
+Message[305]: Using default destination of 1 (file).
+0152 0BB1           00435                 DECFSZ CHNG_COUNT1
+0153 0008           00436                 RETURN
+0154 30FF           00437                 MOVLW 0XFF
+0155 00B1           00438                 MOVWF CHNG_COUNT1
+Message[305]: Using default destination of 1 (file).
+0156 0BB2           00439                 DECFSZ CHNG_COUNT2
+0157 0008           00440                 RETURN
+0158 1030           00441                 BCF CHNG_FLAG,0
+0159 1DA1           00442                 BTFSS DIS0,3
+015A 295E           00443                 GOTO NXT_LVL
+015B 12A6           00444                 BCF HC4094,5    ;fo     0db
+015C 1126           00445                 BCF HC4094,2    ;f1
+015D 0008           00446                 RETURN
+015E 1EA1           00447 NXT_LVL         BTFSS DIS0,5
+015F 2963           00448                 GOTO NXT_LVL0
+0160 16A6           00449                 BSF HC4094,5    ;fo     -12db
+0161 1126           00450                 BCF HC4094,2    ;f1
+0162 0008           00451                 RETURN
+0163 1FA1           00452 NXT_LVL0        BTFSS DIS0,7
+0164 0008           00453                 RETURN
+0165 12A6           00454                 BCF HC4094,5    ;fo     -20db
+0166 1526           00455                 BSF HC4094,2    ;f1
+0167 0008           00456                 RETURN
+                    00457 ;*********************************************************
+                    00458 ; SHIFT REGISTER REFRESH ROUTINE: Refreshes shift register
+                    00459 ;*********************************************************
+0168 1921           00460 REFRESH BTFSC DIS0,2    ; Check is B OFF is active.
+0169 297B           00461         GOTO CON_REF
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+016A 1CA1           00462         BTFSS DIS0,1    ; Check if B CYCLE IS ACITVE.
+016B 297A           00463         GOTO BCYC0
+016C 1C2C           00464         BTFSS CYC_FLG,0 ; Check cycle flags see wether B is
+016D 2970           00465         GOTO SET_CYC    ; on or off.
+016E 1387           00466         BCF PORTC,7     ; Turn B OFF
+016F 2971           00467         GOTO CYC_CON
+0170 1787           00468 SET_CYC BSF PORTC,7     ; Turn B ON
+0171 0BAB           00469 CYC_CON DECFSZ CYC_CNT,1 ; The next few lines determine the 
+0172 297B           00470         GOTO CON_REF    ; the period at which B will toggle 
+0173 09AB           00471         COMF CYC_CNT,1  ; on and off at.
+0174 0BAD           00472         DECFSZ CYC_CNT1,1
+0175 297B           00473         GOTO CON_REF
+0176 09AC           00474         COMF CYC_FLG,1
+0177 3007           00475         MOVLW 0X07
+0178 00AD           00476         MOVWF CYC_CNT1
+0179 297B           00477         GOTO CON_REF
+017A 1387           00478 BCYC0   BCF PORTC,7
+                    00479 ;invert 
+017B 1C21           00480 CON_REF BTFSS DIS0,0
+017C 297F           00481         GOTO INV1
+017D 1626           00482         BSF HC4094,4
+017E 1C21           00483         BTFSS DIS0,0
+017F 1226           00484 INV1    BCF HC4094,4
+                    00485 ;invalid
+0180 1D22           00486         BTFSS DIS1,2
+0181 1326           00487         BCF HC4094,6
+0182 1922           00488         BTFSC DIS1,2
+0183 1726           00489         BSF HC4094,6
+                    00490 ;tone   
+0184 1C22           00491         BTFSS DIS1,0
+0185 2988           00492         GOTO NEXT_T
+0186 10A2           00493         BCF DIS1,1
+0187 1026           00494         BCF HC4094,0
+0188 1CA2           00495 NEXT_T  BTFSS DIS1,1
+0189 298C           00496         GOTO TURN_OF
+018A 1022           00497         BCF DIS1,0
+018B 1426           00498         BSF HC4094,0
+                    00499 ;turn b off
+018C 1D21           00500 TURN_OF BTFSS DIS0,2
+018D 0008           00501         RETURN
+018E 10A1           00502         BCF DIS0,1
+018F 1021           00503         BCF DIS0,0
+0190 1787           00504         BSF PORTC,7
+0191 0008           00505         RETURN
+                    00506 ;***********************************
+0192 1187           00507 SFT_OUT BCF PORTC,3
+0193 1087           00508         BCF PORTC,1
+0194 0826           00509         MOVF HC4094,W
+0195 00AA           00510         MOVWF SFT_REG
+0196 3008           00511         MOVLW 0X08
+0197 00A9           00512         MOVWF SHIFT_COUNT
+0198 1107           00513 SHIFT1  BCF PORTC,2
+0199 1BAA           00514         BTFSC SFT_REG,7
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+019A 1507           00515         BSF PORTC,2
+019B 1487           00516         BSF PORTC,1
+019C 1487           00517         BSF PORTC,1
+019D 1087           00518         BCF PORTC,1
+019E 0DAA           00519         RLF SFT_REG,1
+019F 0BA9           00520         DECFSZ SHIFT_COUNT,1
+01A0 2998           00521         GOTO SHIFT1
+01A1 1587           00522         BSF PORTC,3
+01A2 1587           00523         BSF PORTC,3
+01A3 1187           00524         BCF PORTC,3
+01A4 0008           00525         RETURN
+                    00526 
+                    00527 ;************************************************
+01A5 1805           00528 EXT_LOCK        BTFSC PORTA,0
+01A6 0008           00529                 RETURN
+01A7 1C85           00530                 BTFSS PORTA,1
+01A8 29BB           00531                 GOTO LOCK
+01A9 1D85           00532                 BTFSS PORTA,3
+01AA 29BB           00533                 GOTO LOCK
+01AB 1222           00534                 BCF DIS1,4
+01AC 14A6           00535                 BSF HC4094,1    ;sr0
+01AD 15A6           00536                 BSF HC4094,3    ;sr1
+01AE 16A6           00537                 BSF HC4094,5    ;fo
+01AF 1526           00538                 BSF HC4094,2    ;f1
+01B0 13A6           00539                 BCF HC4094,7    ;clear external enable
+01B1 1322           00540                 BCF DIS1,6      ;48
+01B2 13A2           00541                 BCF DIS1,7      ;44
+01B3 12A2           00542                 BCF DIS1,5      ;32
+01B4 0BB4           00543                 DECFSZ LOCK_COUNT,1
+01B5 0008           00544                 RETURN
+01B6 3040           00545                 MOVLW   0X40
+01B7 00B4           00546                 MOVWF LOCK_COUNT
+01B8 1405           00547                 BSF PORTA,0
+01B9 1435           00548                 BSF LOCK_FLAG,0
+01BA 0008           00549                 RETURN
+01BB 1A22           00550 LOCK            BTFSC DIS1,4
+01BC 0008           00551                 RETURN
+01BD 17A6           00552                 BSF HC4094,7    ;Set external enable
+01BE 1622           00553                 BSF DIS1,4
+01BF 1430           00554                 BSF CHNG_FLAG,0
+01C0 30FF           00555                 MOVLW 0XFF
+01C1 00B1           00556                 MOVWF CHNG_COUNT1
+01C2 3007           00557                 MOVLW 0X07
+01C3 00B2           00558                 MOVWF CHNG_COUNT2
+01C4 3001           00559                 MOVLW 0X01
+01C5 00B3           00560                 MOVWF CHNG_COUNT3
+01C6 0008           00561                 RETURN
+                    00562                 
+                    00563 ;*************************************************
+01C7 1C35           00564 UNLOCK          BTFSS   LOCK_FLAG,0
+01C8 0008           00565                 RETURN
+01C9 0BB4           00566                 DECFSZ  LOCK_COUNT,1
+01CA 0008           00567                 RETURN
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+01CB 1035           00568                 BCF     LOCK_FLAG,0
+01CC 3020           00569                 MOVLW   0X20
+01CD 00B4           00570                 MOVWF   LOCK_COUNT
+01CE 1005           00571                 BCF     PORTA,0
+01CF 0008           00572                 RETURN
+                    00573 
+                    00574 ;*************************************************
+01D0 1805           00575 EXT_FREQ        BTFSC PORTA,0
+01D1 0008           00576                 RETURN
+01D2 1E22           00577                 BTFSS DIS1,4
+01D3 0008           00578                 RETURN
+01D4 1905           00579                 BTFSC PORTA,2
+01D5 29E0           00580                 GOTO NEXT_FREQ1
+01D6 1A85           00581                 BTFSC PORTA,5
+01D7 29EA           00582                 GOTO NEXT_FREQ2
+01D8 1E05           00583                 BTFSS PORTA,4
+01D9 29F6           00584                 GOTO OUT_RANGE
+01DA 1722           00585 EXT48           BSF DIS1,6      ;48
+01DB 13A2           00586                 BCF DIS1,7      ;44
+01DC 12A2           00587                 BCF DIS1,5      ;32
+01DD 10A6           00588                 BCF HC4094,1    ;sr0
+01DE 11A6           00589                 BCF HC4094,3    ;sr1
+01DF 0008           00590                 RETURN  
+01E0 1A85           00591 NEXT_FREQ1      BTFSC PORTA,5
+01E1 29F2           00592                 GOTO NEXT_FREQ3
+01E2 1E05           00593                 BTFSS PORTA,4
+01E3 29DA           00594                 GOTO EXT48
+01E4 1322           00595 EXT44           BCF DIS1,6      ;48
+01E5 17A2           00596                 BSF DIS1,7      ;44
+01E6 12A2           00597                 BCF DIS1,5      ;32
+01E7 14A6           00598                 BSF HC4094,1    ;sr0
+01E8 11A6           00599                 BCF HC4094,3    ;sr1
+01E9 0008           00600                 RETURN
+01EA 1E05           00601 NEXT_FREQ2      BTFSS PORTA,4
+01EB 29E4           00602                 GOTO EXT44
+01EC 1322           00603 EXT32           BCF DIS1,6      ;48
+01ED 13A2           00604                 BCF DIS1,7      ;44
+01EE 16A2           00605                 BSF DIS1,5      ;32
+01EF 10A6           00606                 BCF HC4094,1    ;sr0
+01F0 15A6           00607                 BSF HC4094,3    ;sr1
+01F1 0008           00608                 RETURN
+01F2 1E05           00609 NEXT_FREQ3      BTFSS PORTA,4
+01F3 29E4           00610                 GOTO EXT44
+01F4 29EC           00611                 GOTO EXT32
+01F5 0008           00612                 RETURN
+01F6 1322           00613 OUT_RANGE       BCF DIS1,6      ;48
+01F7 13A2           00614                 BCF DIS1,7      ;44
+01F8 12A2           00615                 BCF DIS1,5      ;32
+01F9 14A6           00616                 BSF HC4094,1    ;sr0
+01FA 11A6           00617                 BCF HC4094,3    ;sr1
+01FB 0008           00618                 RETURN
+                    00619 
+01FC 1805           00620 EXT_SETUP       BTFSC PORTA,0
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+01FD 0008           00621                 RETURN
+01FE 1407           00622                 BSF PORTC,0
+01FF 0000           00623                 NOP
+0200 0000           00624                 NOP
+0201 1007           00625                 BCF PORTC,0
+0202 0008           00626                 RETURN
+                    00627 
+                    00628 ;****************  DELAY ROUTINE *****************************
+                    00629 ; INIT DELAY 2 BEFORE ENTERING
+                    00630 ; DELAY=:: DELAY1(255*1/1.53MHZ*2 * DELAY2)
+                    00631 ; DELAY2 = 15 FOR RELAY PULSE(5mS)
+                    00632 ; DELAY2 = 255 4 TIMES FOR VISIBLE DELAY 
+0203                00633 DELAY
+0203 3035           00634         MOVLW 0X35
+0204 00A7           00635 DEL1    MOVWF DELAY1
+0205 0064           00636 DEC1    CLRWDT
+0206 0BA7           00637         DECFSZ DELAY1,F
+0207 2A05           00638         GOTO DEC1
+0208 0BA8           00639         DECFSZ DELAY2,F
+0209 2A04           00640         GOTO DEL1
+020A 0008           00641         RETURN
+                    00642         END
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 14
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRES                             0000001E
+BANK0                             
+BANK1                             
+BCYC0                             0000017A
+BF                                00000000
+BINIT                             0000004F
+BOFF_REG                          0000002F
+BOUNCE                            00000081
+BOUNCE1                           00000096
+BOUNCE2                           00000092
+BOUNCE3                           000000A0
+BRGH                              00000002
+B_OFF                             0000012D
+C                                 00000000
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHNG_COUNT1                       00000031
+CHNG_COUNT2                       00000032
+CHNG_COUNT3                       00000033
+CHNG_FLAG                         00000030
+CHNG_FREQ                         00000135
+CHNG_LVL                          00000150
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKP                               00000004
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 15
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CON_REF                           0000017B
+CREN                              00000004
+CSRC                              00000007
+CYCLE                             00000125
+CYC_CNT                           0000002B
+CYC_CNT1                          0000002D
+CYC_CON                           00000171
+CYC_FLG                           0000002C
+D                                 00000005
+DATA_ADDRESS                      00000005
+DBCOUNT                           00000025
+DC                                00000001
+DEC1                              00000205
+DEL1                              00000204
+DELAY                             00000203
+DELAY1                            00000027
+DELAY2                            00000028
+DELVIS                            0000003D
+DIS0                              00000021
+DIS1                              00000022
+D_A                               00000005
+EXT32                             000001EC
+EXT44                             000001E4
+EXT48                             000001DA
+EXT_FREQ                          000001D0
+EXT_LOCK                          000001A5
+EXT_SETUP                         000001FC
+F                                 00000001
+FERR                              00000002
+FREQ1000                          0000010E
+FREQ400                           0000011C
+FSR                               00000004
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+HC4094                            00000026
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+INDF                              00000000
+INIT                              00000005
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+INV0                              00000116
+INV1                              0000017F
+INVALID                           0000011F
+INVERT                            00000111
+IRP                               00000007
+LGHT_CNT                          0000002E
+LIGHT                             0000007F
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 16
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+LOCK                              000001BB
+LOCK_COUNT                        00000034
+LOCK_FLAG                         00000035
+LVL                               000000B6
+LVL0                              000000C8
+LVL12                             000000D2
+LVL20                             000000CD
+MAIN                              00000041
+MUX                               0000005B
+MUX1                              00000020
+MUXDIS1                           0000006E
+NEXT_FREQ1                        000001E0
+NEXT_FREQ2                        000001EA
+NEXT_FREQ3                        000001F2
+NEXT_T                            00000188
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+NXT_FREQ                          00000146
+NXT_FREQ0                         0000014B
+NXT_LVL                           0000015E
+NXT_LVL0                          00000163
+OERR                              00000001
+OFF_B                             00000131
+ON_CYC                            0000012A
+OPTION_REG                        00000081
+OUT_RANGE                         000001F6
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+PEIE                              00000006
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 17
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PR2                               00000092
+PROCESS                           000000A2
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+READ_WRITE                        00000002
+REFRESH                           00000168
+RESET                             00000000
+RE_INT                            00000034
+RP0                               00000005
+RP1                               00000006
+RX9                               00000006
+RX9D                              00000000
+R_W                               00000002
+S                                 00000003
+SCAN                              00000051
+SCAN0                             00000023
+SCAN1                             00000024
+SET_CYC                           00000170
+SFT_OUT                           00000192
+SFT_REG                           0000002A
+SHIFT1                            00000198
+SHIFT_COUNT                       00000029
+SPBRG                             00000099
+SPEN                              00000007
+SR32                              000000FD
+SR44                              000000F6
+SR48                              000000EB
+SRATE                             000000D7
+SREN                              00000005
+SREXT                             00000104
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 18
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SSPSTAT                           00000094
+STATUS                            00000003
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISB                             00000086
+TRISC                             00000087
+TRMT                              00000001
+TURN_OF                           0000018C
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXREG                             00000019
+TXSTA                             00000098
+UA                                00000001
+UNLOCK                            000001C7
+VAL0                              00000123
+W                                 00000000
+WCOL                              00000007
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CP_50                            00002AEF
+MPASM 01.40 Released         ABS1V1XX.ASM   1-7-1999  14:09:01         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_CP_75                            000015DF
+_CP_ALL                           000000CF
+_CP_OFF                           00003FFF
+_HS_OSC                           00003FFE
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16C73A                          00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : XX--XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0180 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+01C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0200 : XXXXXXXXXXX----- ---------------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:   521
+Program Memory Words Free:  3575
+
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     5 reported,    12 suppressed
+
+

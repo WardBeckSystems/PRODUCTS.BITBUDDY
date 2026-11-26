@@ -1,0 +1,151 @@
+
+
+    Design Rule Check Report                                       ABB-1.PCB
+
+                                    WARD-BECK
+
+    ========================================================================
+
+    DRC Clearances (in mils)
+    ------------------------
+
+                   Top   Bot  Mid1  Mid2  Mid3  Mid4  Mid5  Mid6  Mid7  Mid8
+
+      Pad-to-Pad     8     8     8     8     8     8     8     8     8     8
+     Pad-to-Line     8     8     8     8     8     8     8     8     8     8
+    Line-to-Line     8     8     8     8     8     8     8     8     8     8
+    
+    Hole-to-Hole    10
+    
+
+    DRC Report Options
+    ------------------
+
+    Clearance Violations:             enabled
+    Text Violations:                  disabled
+    Net List Violations:              disabled
+    Single Node Routes:               enabled
+    Unconnected Pins:                 disabled
+    Unplaced Nodes:                   disabled
+    
+
+    DRC Errors
+    ----------
+
+    CLEARANCE VIOLATION
+       Line at (2450,10090) to (2755,10090) [Top layer]
+       Line at (2505,10040) to (2540,10075) [Top layer]
+       Calculated clearance:  5
+    CLEARANCE VIOLATION
+       Line at (2450,10090) to (2755,10090) [Top layer]
+       Line at (2540,10075) to (2735,10075) [Top layer]
+       Calculated clearance:  6
+    CLEARANCE VIOLATION
+       Line at (2450,10090) to (2755,10090) [Top layer]
+       Line at (2735,10075) to (2745,10065) [Top layer]
+       Calculated clearance:  5
+    CLEARANCE VIOLATION
+       Line at (2730,9725) to (2765,9685) [Top layer]
+       Line at (2715,9625) to (2765,9665) [Top layer]
+       Calculated clearance:  6
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3725,8025) 
+       Pad 712A- at (3725,8050) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3725,8050) 
+       Pad 712A- at (3725,8075) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3725,8125) 
+       Pad 712A- at (3725,8100) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3725,8100) 
+       Pad 712A- at (3725,8075) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3925,8200) 
+       Pad 712A- at (3950,8200) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3925,8200) 
+       Pad 712A- at (3900,8200) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3950,8200) 
+       Pad 712A- at (3975,8200) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3900,8200) 
+       Pad 712A- at (3875,8200) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3875,7950) 
+       Pad 712A- at (3900,7950) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3900,7950) 
+       Pad 712A- at (3925,7950) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3975,7950) 
+       Pad 712A- at (3950,7950) 
+       Calculated clearance:  -13
+    HOLE CLEARANCE VIOLATION
+       Pad 712A- at (3950,7950) 
+       Pad 712A- at (3925,7950) 
+       Calculated clearance:  -13
+    
+    DRC Summary
+    -----------
+
+           16 errors detected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    WARD-BECK
+
+    09-Jun-97  09:37                                                 Page  1

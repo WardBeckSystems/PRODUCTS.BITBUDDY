@@ -1,0 +1,74 @@
+-- Copyright (C) 1988-2000 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCC = Dedicated power pin, which MUST be connected to VCC.
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+----------------------------------------------------------------------------
+
+CHIP "abs" ASSIGNED TO AN EPM7064SLC44-7
+BCYCLE                           : 1
+EXTREF                           : 2
+VCC                              : 3
+DATA6                            : 4
+DATA5                            : 5
+DATA4                            : 6
+TDI                              : 7
+DATA3                            : 8
+DATA2                            : 9
+GND                              : 10
+DATA1                            : 11
+DATA0                            : 12
+TMS                              : 13
+1K                               : 14
+VCC                              : 15
+SR1                              : 16
+SR0                              : 17
+SCLKA                            : 18
+256fs                            : 19
+6M144                            : 20
+128FS                            : 21
+GND                              : 22
+VCC                              : 23
+SCLK                             : 24
+33M868                           : 25
+q6                               : 26
+EXT-EN                           : 27
+q4                               : 28
+SDATA                            : 29
+GND                              : 30
+q5                               : 31
+TCK                              : 32
+sa0                              : 33
+sa2                              : 34
+VCC                              : 35
+sa3                              : 36
+sa4                              : 37
+TDO                              : 38
+sa5                              : 39
+sa6                              : 40
+sa1                              : 41
+GND                              : 42
+25M576                           : 43
+DATA7                            : 44

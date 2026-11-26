@@ -1,0 +1,286 @@
+H:\ABS1\ABB1\ABB-1-iss2.drc:
+
+
+Design Clearances (in mils):
+-------------------------------
+Silk Screen Clearance:  12.0mil
+Hole-Hole Clearance:    13.0mil
+Board Edge Clearance:   Not Defined
+
+
+Layer Clearances (in mils):
+-------------------------------
+
+Layer Name          Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+Top                    10.0       8.0       8.0      10.0       8.0      10.0
+Bottom                 10.0       8.0       8.0      10.0       8.0      10.0
+
+
+Net Class Clearances (in mils):
+-------------------------------
+Net Class Name      Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Net Clearances (In mils):
+-------------------------
+Net Name            Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+Net Class To Net Class Clearances (in mils):
+--------------------------------------------
+Net Class Names     Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Area Checked:
+-------------
+
+DRC Extents:            Entire Workspace
+
+
+DRC Report Options:
+-------------------
+
+Net List Compare:       Off
+Clearance Violations:   On
+Text Violations:        Off
+Net List Violations:    Off
+Unrouted Nets:          Off
+Unconnected Pins:       Off
+Net Length Violations:  Off
+Silk Violations:        Off
+Copper Pour Violations: On
+Plane Violations:       On
+Component Violations:   Off
+Drill Violations:       On
+Test Point Violations:  Off
+
+DRC Errors:
+-----------
+
+
+CLEARANCE VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+COPPER POUR VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+PLANE VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+DRILL VIOLATIONS:
+
+Error 1 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3175.0mil 8125.0mil and
+   * Pad P:EX80Y80D55A at 3175.0mil 8075.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 2 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3175.0mil 8125.0mil and
+   * Pad P:EX80Y80D55A at 3175.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 3 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3175.0mil 8075.0mil and
+   * Pad P:EX80Y80D55A at 3175.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 4 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3375.0mil 8125.0mil and
+   * Pad P:EX80Y80D55A at 3375.0mil 8075.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 5 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3375.0mil 8125.0mil and
+   * Pad P:EX80Y80D55A at 3375.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 6 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3375.0mil 8075.0mil and
+   * Pad P:EX80Y80D55A at 3375.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 7 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3575.0mil 8075.0mil and
+   * Pad P:EX80Y80D55A at 3575.0mil 8125.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 8 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3575.0mil 8075.0mil and
+   * Pad P:EX80Y80D55A at 3575.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 9 -- Hole Clearance Violation between:
+   * Pad P:EX80Y80D55A at 3575.0mil 8125.0mil and
+   * Pad P:EX80Y80D55A at 3575.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 10 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3925.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3950.0mil 7950.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 11 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3925.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3975.0mil 7950.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 12 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3925.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3900.0mil 7950.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 13 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3925.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3875.0mil 7950.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 14 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3950.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3975.0mil 7950.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 15 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3950.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3900.0mil 7950.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 16 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3900.0mil 7950.0mil and
+   * Pad P:SX60Y60D38A at 3875.0mil 7950.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 17 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3875.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3900.0mil 8200.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 18 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3875.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3925.0mil 8200.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 19 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3900.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3950.0mil 8200.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 20 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3900.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3925.0mil 8200.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 21 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3975.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3950.0mil 8200.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 22 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3975.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3925.0mil 8200.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 23 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3950.0mil 8200.0mil and
+   * Pad P:SX60Y60D38A at 3925.0mil 8200.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 24 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8075.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8100.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 25 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8075.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8125.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 26 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8075.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8050.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 27 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8075.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8025.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 28 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8100.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8125.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 29 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8100.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8050.0mil.
+   * Calculated clearance: 12.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+Error 30 -- Hole Clearance Violation between:
+   * Pad P:SX60Y60D38A at 3725.0mil 8050.0mil and
+   * Pad P:SX60Y60D38A at 3725.0mil 8025.0mil.
+   * Calculated clearance: 0.0mil.
+   * Rule: Design.HoleToHoleClearance=13.0mil
+
+
+0 warning(s) detected.
+30 error(s) detected.
+
+DRC Summary:
+------------
+
+Clearance:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Copper Pour:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Plane:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Drilling:
+	Errors:         30
+	Warnings:       0
+	Ignored Errors: 0

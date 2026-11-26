@@ -1,0 +1,396 @@
+P-CAD Net List Load Errors
+
+======================================================================
+
+Netlist filename: H:\ABS1\ABB1\ABB-1-iss2.net
+Warning: line 24
+   * Component R31 value mismatch between board () and netlist file (100K)
+Warning: line 32
+   * Component R30 value mismatch between board () and netlist file (1K)
+Warning: line 40
+   * Component R32 value mismatch between board () and netlist file (1K)
+Warning: line 48
+   * Component RIGHT pattern mismatch between board (JACK1) and netlist file (TRS)
+Warning: line 48
+   * Component RIGHT value mismatch between board () and netlist file (JACK1)
+Warning: line 64
+   * Component C3 value mismatch between board () and netlist file (22p)
+Warning: line 72
+   * Component C2 value mismatch between board () and netlist file (1/35)
+Warning: line 80
+   * Component C1 value mismatch between board () and netlist file (1/35)
+Warning: line 88
+   * Component C7 value mismatch between board () and netlist file (10/35)
+Warning: line 96
+   * Component C6 value mismatch between board () and netlist file (10/25)
+Warning: line 104
+   * Component C5 value mismatch between board () and netlist file (10/25)
+Warning: line 112
+   * Component C4 value mismatch between board () and netlist file (22p)
+Warning: line 128
+   * Component REL2 type mismatch between board (REL10) and netlist file (RELAYG5V)
+Error: line 128
+   * Component REL2 pattern mismatch between board (REL10) and netlist file (RELAYG5V)
+Warning: line 128
+   * Component REL2 value mismatch between board () and netlist file (G5V-1-DCS)
+Warning: line 136
+   * Component REL1 type mismatch between board (REL16) and netlist file (RELAYLDPDT)
+Error: line 136
+   * Component REL1 pattern mismatch between board (REL16) and netlist file (RELAYLDPDT)
+Warning: line 136
+   * Component REL1 value mismatch between board () and netlist file ({Value})
+Warning: line 144
+   * Component HDST value mismatch between board () and netlist file ({Value})
+Warning: line 152
+   * Component D14 value mismatch between board () and netlist file ({Value})
+Warning: line 160
+   * Component D11 value mismatch between board () and netlist file ({Value})
+Warning: line 168
+   * Component D10 value mismatch between board () and netlist file ({Value})
+Warning: line 176
+   * Component D13 value mismatch between board () and netlist file ({Value})
+Warning: line 184
+   * Component D12 value mismatch between board () and netlist file ({Value})
+Warning: line 200
+   * Component C12 value mismatch between board () and netlist file (22P)
+Warning: line 208
+   * Component C13 value mismatch between board () and netlist file (1/35)
+Warning: line 224
+   * Component C11 value mismatch between board () and netlist file (22P)
+Warning: line 232
+   * Component C16 value mismatch between board () and netlist file (22P)
+Warning: line 240
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    1
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+   * Component C17 value mismatch between board () and netlist file (22P)
+Warning: line 248
+   * Component C14 value mismatch between board () and netlist file (1/35)
+Warning: line 256
+   * Component C15 value mismatch between board () and netlist file (0.047)
+Warning: line 264
+   * Component DL value mismatch between board () and netlist file (20K)
+Warning: line 272
+   * Component DR value mismatch between board () and netlist file (20K)
+Warning: line 280
+   * Component LEFT pattern mismatch between board (JACK1) and netlist file (TRS)
+Warning: line 280
+   * Component LEFT value mismatch between board () and netlist file (JACK1)
+Warning: line 296
+   * Component LB type mismatch between board (LEDAXIAL) and netlist file (LED100)
+Error: line 296
+   * Component LB pattern mismatch between board (LEDAXIAL) and netlist file (LED100)
+Warning: line 296
+   * Component LB value mismatch between board () and netlist file (GRN)
+Warning: line 320
+   * Component RP2 value mismatch between board () and netlist file (1K)
+Warning: line 328
+   * Component D4 value mismatch between board () and netlist file ({Value})
+Warning: line 336
+   * Component D5 value mismatch between board () and netlist file ({Value})
+Warning: line 344
+   * Component RP1 value mismatch between board () and netlist file (1K)
+Warning: line 352
+   * Component D6 value mismatch between board () and netlist file (1N4148)
+Warning: line 360
+   * Component D7 value mismatch between board () and netlist file (1N4148)
+Warning: line 368
+   * Component D1 value mismatch between board () and netlist file ({Value})
+Warning: line 376
+   * Component D2 value mismatch between board () and netlist file ({Value})
+Warning: line 384
+   * Component D3 value mismatch between board () and netlist file ({Value})
+Warning: line 400
+   * Component D8 value mismatch between board () and netlist file (1N4148)
+Warning: line 408
+   * Component D9 value mismatch between board () and netlist file (1N4148)
+Warning: line 424
+   * Component U11 type mismatch between board (DIP8) and netlist file (NE5532N)
+Warning: line 424
+   * Component U11 value mismatch between board () and netlist file (LF353)
+Warning: line 432
+   * Component U12 type mismatch between board (DIP16) and netlist file (74HC4053)
+Warning: line 432
+   * Component U12 value mismatch between board () and netlist file (74HC4053)
+Warning: line 440
+   * Component P2 value mismatch between board () and netlist file (H2X8)
+Warning: line 448
+   * Component P4 value mismatch between board () and netlist file (H2X8)
+Warning: line 464
+   * Component T1 value mismatch between board () and netlist file (PE65612)
+Warning: line 472
+   * Component X1 value mismatch between board () and netlist file (6M144)
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    2
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+Warning: line 544
+   * Component AL value mismatch between board () and netlist file (20K)
+Warning: line 560
+   * Component AR value mismatch between board () and netlist file (20K)
+Warning: line 592
+   * Component ERR type mismatch between board (LEDAXIAL) and netlist file (LED100)
+Error: line 592
+   * Component ERR pattern mismatch between board (LEDAXIAL) and netlist file (LED100)
+Warning: line 592
+   * Component ERR value mismatch between board () and netlist file ({Value})
+Warning: line 600
+   * Component R13 value mismatch between board () and netlist file (100K)
+Warning: line 624
+   * Component R10 value mismatch between board () and netlist file (5K1)
+Warning: line 632
+   * Component R17 value mismatch between board () and netlist file (20K)
+Warning: line 640
+   * Component R16 value mismatch between board () and netlist file (1K)
+Warning: line 648
+   * Component R15 value mismatch between board () and netlist file (1K)
+Warning: line 656
+   * Component R14 value mismatch between board () and netlist file (100K)
+Warning: line 664
+   * Component R19 value mismatch between board () and netlist file (1K2)
+Warning: line 672
+   * Component R18 value mismatch between board () and netlist file (20K)
+Warning: line 704
+   * Component Q1 type mismatch between board (TO-92) and netlist file (PNP)
+Error: line 704
+   * Component Q1 pattern mismatch between board (TO-92) and netlist file (TO92)
+Warning: line 704
+   * Component Q1 value mismatch between board () and netlist file (2N3906)
+Warning: line 712
+   * Component Q2 type mismatch between board (TO-92) and netlist file (PNP)
+Error: line 712
+   * Component Q2 pattern mismatch between board (TO-92) and netlist file (TO92)
+Warning: line 712
+   * Component Q2 value mismatch between board () and netlist file (2N3906)
+Warning: line 720
+   * Component U5 type mismatch between board (DIP14) and netlist file (74HC126)
+Warning: line 720
+   * Component U5 value mismatch between board () and netlist file (74HC00)
+Warning: line 728
+   * Component U4 type mismatch between board (DIP8) and netlist file (NE5532N)
+Warning: line 728
+   * Component U4 value mismatch between board () and netlist file (LF353)
+Warning: line 736
+   * Component U7 type mismatch between board (DIP28S) and netlist file (PIC16C63A)
+Warning: line 736
+   * Component U7 value mismatch between board () and netlist file (PIC16C63A)
+Warning: line 752
+   * Component U1 type mismatch between board (DIP8) and netlist file (NE5532N)
+Warning: line 752
+   * Component U1 value mismatch between board () and netlist file (NE5532N)
+Warning: line 760
+   * Component U3 type mismatch between board (DIP8) and netlist file (NE5532N)
+Warning: line 760
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    3
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+   * Component U3 value mismatch between board () and netlist file (NE5532N)
+Warning: line 768
+   * Component U2 type mismatch between board (DIP8) and netlist file (MAX1044)
+Error: line 768
+   * Component U2 pattern mismatch between board (DIP8) and netlist file (SO8)
+Warning: line 768
+   * Component U2 value mismatch between board () and netlist file (MAX1044)
+Warning: line 776
+   * Component U9 type mismatch between board (DIP18) and netlist file (LM3916)
+Warning: line 776
+   * Component U9 value mismatch between board () and netlist file (LM3915)
+Warning: line 784
+   * Component U8 type mismatch between board (DIP18) and netlist file (LM3916)
+Warning: line 784
+   * Component U8 value mismatch between board () and netlist file (LM3915)
+Warning: line 848
+   * Component R20 value mismatch between board () and netlist file (1K2)
+Warning: line 856
+   * Component R21 value mismatch between board () and netlist file (10M)
+Warning: line 864
+   * Component R22 value mismatch between board () and netlist file (4K7)
+Warning: line 872
+   * Component R23 value mismatch between board () and netlist file (20K)
+Warning: line 880
+   * Component R24 value mismatch between board () and netlist file (51K1)
+Warning: line 888
+   * Component R25 value mismatch between board () and netlist file (1K5)
+Warning: line 896
+   * Component R26 value mismatch between board () and netlist file (20K)
+Warning: line 904
+   * Component R27 value mismatch between board () and netlist file (22M)
+Warning: line 912
+   * Component R28 value mismatch between board () and netlist file (1K5)
+Warning: line 920
+   * Component R29 value mismatch between board () and netlist file (1K5)
+Warning: line 952
+   * Component REG1 value mismatch between board () and netlist file (LM7805)
+Warning: line 1032
+   * Component RV1 value mismatch between board () and netlist file (TOCOS)
+Warning: line 1080
+   * Component R2 value mismatch between board () and netlist file (121R)
+Warning: line 1088
+   * Component R3 value mismatch between board () and netlist file (20K)
+Warning: line 1096
+   * Component R6 value mismatch between board () and netlist file (20K)
+Warning: line 1104
+   * Component R7 value mismatch between board () and netlist file (5K1)
+Warning: line 1112
+   * Component R4 value mismatch between board () and netlist file (20K)
+Warning: line 1120
+   * Component R5 value mismatch between board () and netlist file (20K)
+Warning: line 1128
+   * Component R8 value mismatch between board () and netlist file (5K1)
+Warning: line 1136
+   * Component R9 value mismatch between board () and netlist file (5K1)
+Error: Net GNDD: Pin 4 of RV1-4 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    4
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+Error: Net GNDD: Pin 1 of RV1-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net GNDD: Pin 7 of LEFT-7 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net GNDD: Pin 7 of RIGHT-7 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net CO has less than two nodes.
+Error: Net R: Pin 1 of DR-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00011: Pin 6 of RIGHT-6 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net L: Pin 1 of DL-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00012: Pin 8 of RIGHT-8 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00017: Pin 6 of LEFT-6 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00018: Pin 8 of LEFT-8 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00021: Pin 1 of AL-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00021: Pin 3 of AL-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00028: Pin 2 of AL-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00027: Pin 2 of AR-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00029: Pin 1 of AR-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00029: Pin 3 of AR-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00034: Pin 3 of DL-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00034: Pin 2 of DL-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00035: Pin 3 of DR-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00035: Pin 2 of DR-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00008: Pin 6 of RV1-6 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00009: Pin 3 of RV1-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00038: Pin 5 of RV1-5 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net C0 has less than two nodes.
+Error: Net NET00049: Pin 2 of RV1-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net ADSW has less than two nodes.
+Error: Net NET00059: Pin 1 of X1-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00061: Pin 2 of X1-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00094: Pin 1 of LB-1 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net L_SEL has less than two nodes.
+Error: Net SEL_5: Pin 1 of ERR-1 not found.
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    5
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00093: Pin 2 of LB-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net R_SEL has less than two nodes.
+Error: Net NET00091: Pin 2 of ERR-2 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net SW: Pin 3 of REL2-3 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net SW: Pin 4 of REL2-4 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Error: Net NET00103: Pin 6 of REL2-6 not found.
+    Either pin does not exist or TYPE and PATTERN are ambiguous.
+Warning: Net AD_SW has less than two nodes.
+
+Net List Errors:   40
+Net List Warnings: 112
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+
+19-Jan-09  15:43                                            Page    6
+

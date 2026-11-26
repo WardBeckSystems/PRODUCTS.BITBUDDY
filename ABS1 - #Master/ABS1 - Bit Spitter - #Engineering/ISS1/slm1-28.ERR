@@ -1,0 +1,132 @@
+P-CAD Net List Load Errors
+
+======================================================================
+
+Netlist filename: H:\slm-1-28\slm1-28.net
+Warning: line 48
+   * Component L28 value mismatch between board (Green) and netlist file (RED)
+Warning: line 64
+   * Component L26 value mismatch between board (Green) and netlist file (RED)
+Warning: line 72
+   * Component L27 value mismatch between board (Green) and netlist file (RED)
+Warning: line 744
+   * Component L43 value mismatch between board (Green) and netlist file (GRN)
+Warning: line 752
+   * Component L44 value mismatch between board (Green) and netlist file (GRN)
+Warning: line 760
+   * Component L45 value mismatch between board (Green) and netlist file (RED)
+Warning: line 768
+   * Component L46 value mismatch between board (Green) and netlist file (RED)
+Warning: line 776
+   * Component L47 value mismatch between board (Green) and netlist file (RED)
+Warning: line 784
+   * Component Q1 value mismatch between board (PNP) and netlist file ({Value})
+Warning: line 800
+   * Component Q2 value mismatch between board (PNP) and netlist file ({Value})
+Warning: line 944
+   * Component L19 value mismatch between board (Green) and netlist file (RED)
+Warning: line 952
+   * Component L18 value mismatch between board (Green) and netlist file (RED)
+Warning: line 960
+   * Component L15 value mismatch between board (Green) and netlist file (GRN)
+Warning: line 976
+   * Component L17 value mismatch between board (Green) and netlist file (RED)
+Warning: line 984
+   * Component L16 value mismatch between board (Green) and netlist file (GRN)
+Warning: line 1072
+   * Component L55 value mismatch between board (Green) and netlist file (RED)
+Warning: line 1080
+   * Component L54 value mismatch between board (Green) and netlist file (RED)
+Warning: line 1096
+   * Component L56 value mismatch between board (Green) and netlist file (RED)
+Warning: Net BOOTCFG0 has less than two nodes.
+Warning: Net DAI_P1 has less than two nodes.
+Warning: Net DAI_P2 has less than two nodes.
+Warning: Net DAI_P3 has less than two nodes.
+Warning: Net DAI_P4 has less than two nodes.
+Warning: Net DAI_P5 has less than two nodes.
+Warning: Net DAI_P6 has less than two nodes.
+Warning: Net DAI_P7 has less than two nodes.
+Warning: Net DAI_P8 has less than two nodes.
+Warning: Net DAI_P9 has less than two nodes.
+Warning: Net DAI_P10 has less than two nodes.
+Warning: Net DAI_P11 has less than two nodes.
+Warning: Net DAI_P12 has less than two nodes.
+Warning: Net DAI_P13 has less than two nodes.
+Warning: Net DAI_P14 has less than two nodes.
+Warning: Net DAI_P15 has less than two nodes.
+Warning: Net DAI_P16 has less than two nodes.
+Warning: Net DAI_P17 has less than two nodes.
+Warning: Net DAI_P18 has less than two nodes.
+Warning: Net DAI_P19 has less than two nodes.
+Warning: Net DAI_P20 has less than two nodes.
+
+----------------------------------------------------------------------
+
+20-Jul-05  14:19                                            Page    1
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+Warning: Net CLKCFG1 has less than two nodes.
+Warning: Net CLKCFG0 has less than two nodes.
+Warning: Net FLAG4 has less than two nodes.
+Warning: Net FLAG1 has less than two nodes.
+Warning: Net FLAG2 has less than two nodes.
+Warning: Net FLAG3 has less than two nodes.
+Warning: Net DSP_CLK_OUT has less than two nodes.
+Warning: Net FLAG5 has less than two nodes.
+Warning: Net FLAG6 has less than two nodes.
+Warning: Net FLAG7 has less than two nodes.
+Warning: Net FLAG8 has less than two nodes.
+Warning: Net FLAG9 has less than two nodes.
+Warning: Net FLAG10 has less than two nodes.
+Warning: Net FLAG11 has less than two nodes.
+Warning: Net CS8416_IN has less than two nodes.
+Warning: Net CS8416_CLK has less than two nodes.
+Warning: Net CS8416_OUT has less than two nodes.
+Warning: Net CS8416_RESET has less than two nodes.
+Warning: Net CS8416_SEL1 has less than two nodes.
+Warning: Net SCLK has less than two nodes.
+Warning: Net FSYNCH has less than two nodes.
+Warning: Net LEFT_SEL1 has less than two nodes.
+Warning: Net RIGHT_SEL1 has less than two nodes.
+Warning: Net RIGHT_SEL has less than two nodes.
+Warning: Net LEFT_SEL has less than two nodes.
+SHORTED NETS:
+
+
+Net List Errors:   0
+Net List Warnings: 64
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+
+20-Jul-05  14:19                                            Page    2
+

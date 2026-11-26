@@ -1,0 +1,1063 @@
+' Copyright (C) 1988-1999 Altera Corporation
+' Any megafunction design, and related net list (encrypted or decrypted),
+' support information, device programming or simulation file, and any other
+' associated documentation or information provided by Altera or a partner
+' under Altera's Megafunction Partnership Program may be used only to
+' program PLD devices (but not masked PLD devices) from Altera.  Any other
+' use of such megafunction design, net list, support information, device
+' programming or simulation file, or any other related documentation or
+' information is prohibited for any other purpose, including, but not
+' limited to modification, reverse engineering, de-compiling, or use with
+' any other silicon devices, unless such use is explicitly licensed under
+' a separate agreement with Altera or a megafunction partner.  Title to
+' the intellectual property, including patents, copyrights, trademarks,
+' trade secrets, or maskworks, embodied in any such megafunction design,
+' net list, support information, device programming or simulation file, or
+' any other related documentation or information provided by Altera or a
+' megafunction partner, remains with Altera, the megafunction partner, or
+' their respective licensors.  No other licenses, including any licenses
+' needed under any third party's intellectual property, are provided herein.
+
+NOTE "CREATOR" "POF to JAM converter Version 9.3 7/23/1999";
+
+NOTE "DEVICE" "EPM7128S";
+
+NOTE "FILE" "test.pof";
+
+NOTE "UESCODE" "FFFF";
+
+
+'Device #1: EPM7128S - j:\abs1\test.pof Thu Oct 28 10:24:36 1999
+
+BOOLEAN A21[104320] = ACA
+mB300u@@@@3q6aP863@Vz@dX9Ke2Ae1w@Xn@Tv@@NaNo@@NTu_@lnVyVb@7M_VGx
+@1t@7w@VWn@3R_VGr@3v_Vev@3S@VOz@3w@V8X@7wu@1M_VOd@7Kw@Xi_Vej@7ux
+@X5@VGp@7IjknQhIe0G5KWJ_@@fZHWD@@@xwzUljtxzwUldg2W4M0eWA0K85W7Cz
+xz65m6sx@@ZEl5@@@K15uKK0e4Um9ktxhZ7ekm3mBQXt2ZOcGGWFuVdu@hV@@V9K
+1W4_@d4_@@hY2m9nhuP@@l@X20gW20QW2_q@x@VyF_Fw8px@txtzV@d@x@UVVrxL
+0m0t@zVL0GXK08HK0ymt@zVWC_FGB@76c@ZJo@Xbu@OiyVWW_FCH@7ylJyU@@x@@
+@t@t@lhVl@A0OGA0Ie20Aa206Y2W7_@@@T@t@v@_@ttNzV50Cm@V@N50K850I45W
+GYk4p_l@@zzr@7xf@ZCr@XEw@mIqh@@@V@Vr@ncm30;
+
+BOOLEAN A22[65920] = ACA
+m0200u@@@@3q6aP8_1@@@V11foJ25gW2QW_VO4xGy31PXyx@@7k@FWa7@@@FXb@7
+q_V8z@1y@7Oy@mc@7Kz@Gk@7G_@0t@7M@@W_@7Iu@1C_Vua@7sv@1b_V8h@7Gx@X
+x_VOn@7qy@XKFVGmICtj1_7000000000000020000000m@Xu_GG09C1G2b1O0006
+WR0mO6WCo4GYm1IO@xMI7d1@@l@_t@@z@@@xF@@d@@@@Yugu@@VF408220a01yeO
+1CAEGearP0LLHbgegg60C0LLHbg_@@s16RPWo2FeQ@p@zu@U_J0WW80CmzNrbhww
+g4088203qr@@Ne@9w_@@3FeN@TLNX7m0;
+
+NOTE "JAM_VERSION" "1.0";
+NOTE "ALG_VERSION" "3.0";
+INTEGER A0[23] =
+791, 237, 253, 261, 273, 281, 293, 317, 791, 791, 791, 791, 15, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95;
+INTEGER A1[23] =
+3144, 80, 160, 240, 320, 400, 480, 640, 160, 200, 240, 280, 64, 183, 360, 716, 1574, 0, 3144, 183, 360, 716, 1574;
+INTEGER A2[23] =
+165, 0, 0, 0, 0, 0, 0, 0, 165, 165, 165, 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+INTEGER A3[23] =
+112, 0, 0, 0, 0, 0, 0, 0, 64, 80, 96, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+INTEGER A4[23] =
+648, 0, 0, 0, 0, 0, 0, 0, 504, 552, 600, 648, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+INTEGER A5[23] =
+3144, 16, 32, 48, 64, 80, 96, 128, 32, 40, 48, 56, 64, 183, 360, 716, 1574, 0, 3144, 183, 360, 716, 1574;
+INTEGER A6[23] =
+32, 2, 4, 6, 8, 10, 12, 16, 0, 0, 0, 0, 0, 2, 4, 8, 16, 24, 32, 2, 4, 8, 16;
+INTEGER A7[23] =
+7, 0, 0, 0, 0, 0, 0, 0, 4, 5, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+INTEGER A8[23] =
+560, 32, 64, 96, 128, 160, 192, 256, 320, 400, 480, 560, 0, 32, 64, 128, 256, 384, 512, 32, 64, 128, 256;
+INTEGER A9[21] =
+126, 3, 1, 118, 1, 3, 0, 0, 0, 131, 3, 6, 0, 0, 0, 131, 3, 8, 131, 3, 12;
+INTEGER A10[14] = 1, 1, 1, 3, 0, 0, 3, 6, 3, 8, 3, 8, 3, 12;
+INTEGER A49[14] = 109, 1, 109, 3, 0, 0, 114, 6, 114, 8, 114, 8, 114, 12;
+INTEGER A11[5 * 3 * 22] =
+98, 0, 1, 98, 31, 4, 97, 31, 1, 0, 0, 0, 0, 0, 0,
+96, 1, 0, 96, 2, 0, 97, 0, 1, 97, 1, 1, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+96, 0, 0, 97, 0, 1, 96, 1, 2, 98, 0, 1, 98, 10,129,
+98, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+96, 0, 0, 97, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+96, 2, 0, 97, 0, 1, 96, 1, 2, 98, 0, 1, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+INTEGER A14[64] =
+20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240,
+260, 280, 300, 340, 360, 380, 400, 440, 480, 520, 560, 600,
+660, 720, 800, 900, 1000, 1300, 1600, 2000,
+3, 4, 5, 7, 9, 11, 12, 14, 16, 20, 24, 28,
+36, 50, 64, 86, 116, 154, 200, 280, 360, 480, 640, 860,
+1140, 1540, 2000, 2800, 3600, 4800, 6400, 8600;
+INTEGER A15[16] =
+10, 20, 30, 40, 60, 100, 200, 500,
+100, 260, 660, 1660, 4200, 10800, 28000, 60000;
+INTEGER A54[30] =
+65, 255, 76, 255, 84, 255, 69, 255, 82, 255,
+65, 255, 32, 0, 32, 0, 0, 0, 16, 31,
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+' VARIABLES
+INTEGER V0 = 1;
+INTEGER A12[V0] = 4;
+INTEGER A13[V0] = 1 | 4;
+INTEGER A25[V0] = 10;
+INTEGER V1 = V0 - 1;
+INTEGER V2 = 0;
+INTEGER V3 = 0;
+INTEGER V4 = 1;
+INTEGER A17[V0];
+INTEGER A48[V0];
+BOOLEAN b;
+INTEGER i;
+INTEGER j;
+INTEGER k;
+INTEGER l;
+INTEGER V10;
+INTEGER V11;
+INTEGER V12;
+INTEGER V13;
+BOOLEAN A18[10];
+BOOLEAN A19[10];
+BOOLEAN A20[10];
+INTEGER V14;
+INTEGER V15;
+INTEGER V16;
+INTEGER V18;
+INTEGER V19;
+INTEGER V20;
+INTEGER V21;
+INTEGER V23;
+INTEGER V24;
+INTEGER V25;
+INTEGER V26;
+INTEGER V27;
+INTEGER V28;
+INTEGER V29 = 1;
+INTEGER A16[15];
+INTEGER V30;
+INTEGER V31;
+INTEGER V32 = 0;
+INTEGER V33 = 0;
+INTEGER V34 = 1;
+INTEGER V35 = 0;
+INTEGER V36 = 0;
+INTEGER V37 = 0;
+INTEGER V38 = 0;
+INTEGER V72 = 0;
+INTEGER V73 = 0;
+BOOLEAN V39 = 0;
+BOOLEAN V40 = 0;
+INTEGER V41 = 0;
+INTEGER V42 = 0;
+BOOLEAN V43 = 0;
+BOOLEAN V44 = 0;
+BOOLEAN V45 = 0;
+INTEGER V46;
+INTEGER V47;
+INTEGER V48;
+BOOLEAN V49 = 0;
+INTEGER V51 = -1;
+INTEGER V52 = -1;
+BOOLEAN V74 = 0;
+BOOLEAN V75 = 0;
+BOOLEAN V56 = 0;
+BOOLEAN V58 = 1;
+BOOLEAN A41[10];
+BOOLEAN V81 = 0;
+BOOLEAN V82 = 0;
+INTEGER V83 = 5;
+INTEGER V84 = 0;
+INTEGER V86 = 0;
+INTEGER V68 = 0;
+INTEGER V69 = 0;
+BOOLEAN DO_ERASE = 0;
+BOOLEAN DO_BLANKCHECK = 0;
+BOOLEAN DO_PROGRAM = 0;
+BOOLEAN DO_VERIFY = 0;
+BOOLEAN DO_READ_UES = 0;
+BOOLEAN DO_SECURE = 0;
+BOOLEAN DO_SECURE_ALL = 0;
+BOOLEAN USE_EXTEND_IR_DELAY_METHOD = 0;
+BOOLEAN USE_FIXED_ALGORITHM = 0;
+L0:
+CALL L6;
+LET V4 = 1;
+CALL L26;
+IF (V2 == 0) THEN GOTO L1;
+IF (V42 == 0) THEN CALL L94;
+IF ((V42 == 0) && DO_ERASE) THEN CALL L69;
+IF ((V42 == 0) && DO_BLANKCHECK) THEN CALL L93;
+IF ((V42 == 0) && DO_PROGRAM) THEN CALL L56;
+IF ((V42 == 0) && DO_VERIFY) THEN CALL L76;
+IF ((V42 == 0) && DO_SECURE) THEN CALL L252;
+L1:
+IF ((V42 == 0) && DO_READ_UES) THEN CALL L42;
+CALL L21;
+EXIT V42;
+L6:
+INTEGER V66 = 0;
+IF (DO_PROGRAM) THEN LET DO_ERASE = 1;
+IF (DO_SECURE_ALL) THEN LET DO_SECURE = 1;
+IF ((DO_ERASE || DO_BLANKCHECK) && !DO_PROGRAM &&
+(DO_VERIFY || DO_SECURE)) THEN LET V42 = 1;
+IF (V42 != 0) THEN GOTO L16;
+LET V21 = 0;
+FOR i = 0 TO V1;
+LET j = 1;
+LET k = 1;
+IF (((A13[i] & 1) == 0) ||
+((A13[i] & 4) == 0)) THEN GOTO L7;
+LET V2 = A12[i];
+LET j = A1[V2];
+LET k = A5[V2];
+L7:
+LET V21 = V21 + j;
+LET V66 = V66 + k;
+NEXT i;
+BOOLEAN A26[5 * V21];
+LET l = 0;
+FOR i = 4 TO 0 STEP -1;
+FOR j = 0 TO V1;
+IF (((A13[j] & 1) == 0) ||
+((A13[j] & 4) == 0)) THEN GOTO L8;
+LET V2 = A12[j];
+FOR k = 0 TO (A1[V2] - 1);
+IF ((k % 5) == i) THEN LET A26[l] = 1;
+LET l = l + 1;
+NEXT k;
+GOTO L9;
+L8:
+LET l = l + 1;
+L9:
+NEXT j;
+NEXT i;
+LET V16 = 0;
+FOR i = 0 TO V1;
+LET j = 1;
+IF (((A13[i] & 1) == 0) ||
+((A13[i] & 4) == 0)) THEN GOTO L13;
+LET V2 = A12[i];
+LET j = A0[V2];
+L13:
+LET V16 = V16 + j;
+NEXT i;
+LET V18 = V16;
+BOOLEAN A28[V18];
+LET V19 = V18;
+IF (V21 > V19) THEN LET V19 = V21;
+BOOLEAN A29[V19];
+BOOLEAN A30[V19];
+FOR i = 0 TO (V19 - 1);
+LET A30[i] = 1;
+NEXT i;
+LET V20 = 2 * 5 * V66;
+BOOLEAN A31[V20];
+BOOLEAN A57[V20];
+LET V12 = 0;
+LET V13 = 0;
+FOR i = 0 TO V1;
+LET V12 = V12 + A25[i];
+IF (A25[i] > V13) THEN LET V13 = A25[i];
+NEXT i;
+BOOLEAN A32[V12 + 50];
+BOOLEAN A39[V13];
+BOOLEAN A33[V13];
+FOR i = 0 TO (V13 - 1);
+LET A39[i] = 1;
+NEXT i;
+CALL L30;
+IRSTOP IRPAUSE;
+DRSTOP IDLE;
+STATE IDLE;
+LET A18[0..9] = 071;
+LET V4 = 1;
+CALL L267;
+WAIT 10000 USEC;
+L16:
+RETURN;
+L21:
+IF (V42 == 1) THEN GOTO L22;
+CALL L31;
+LET A18[0..9] = 079;
+CALL L267;
+WAIT 10000 USEC;
+STATE IDLE;
+L22:
+IF (V42 == 0) THEN
+PRINT "DONE";
+IF (V42 == 1) THEN
+PRINT "Invalid option combination specified";
+IF (V42 == 2) THEN
+PRINT "Unrecognized device";
+IF (V42 == 3) THEN
+PRINT "Device revision is not supported";
+IF (V42 == 4) THEN
+PRINT "Device programming failure";
+IF (V42 == 5) THEN
+PRINT "Device is not blank";
+IF (V42 == 6) THEN
+PRINT "Device verify failure";
+IF (V42 == 8) THEN
+PRINT "Unable to read UES from device #", V84 + 1;
+RETURN;
+L26:
+LET j = 0;
+FOR i = 0 TO V1;
+IF ((j <= V3) &&
+((A13[i] & V4) != 0) &&
+((A13[i] & 4) != 0)) THEN LET j = i + 1;
+NEXT i;
+IF (j > V3) THEN GOTO L27;
+LET V2 = 0;
+LET V3 = 0;
+GOTO L28;
+L27:
+LET V2 = A12[j - 1];
+LET V3 = j;
+IF (V58) THEN GOTO L28;
+LET A41[0..9] = 066;
+GOTO L29;
+L28:
+LET A41[0..9] = 006;
+L29:
+RETURN;
+L30:
+CALL L31;
+IF (V32 == 0) THEN CALL L264;
+LET V10 = 0;
+LET V14 = 0;
+LET V15 = 0;
+LET V49 = 1;
+LET V34 = 0;
+LET V51 = -1;
+LET V52 = -1;
+LET V45 = 0;
+LET V29 = 1;
+IF (DO_PROGRAM) THEN LET V29 = 0;
+IF (DO_ERASE && V74) THEN LET V29 = 2;
+RETURN;
+L31:
+FOR i = 0 TO V1;
+LET A17[i] = (A13[i] | A48[i]);
+NEXT i;
+RETURN;
+L42:
+LET j = 0;
+LET k = V1;
+LET V34 = 1;
+LET V29 = 1;
+LET V84 = V84 - 1;
+IF (V84 == -1) THEN GOTO L44;
+IF ((V84 < 0) || (V84 > V1) ||
+((A17[V1 - V84] & 1) == 0)) THEN
+LET V42 = 8;
+IF (V42 != 0) THEN GOTO L45;
+L43:
+LET j = V84;
+LET k = V84;
+L44:
+FOR i = j TO k;
+LET V84 = i;
+PUSH i; PUSH j; PUSH k;
+CALL L31;
+LET V86 = 0;
+IF (((A17[V1 - V84] & 1) != 0) &&
+((A17[V1 - V84] & 4) != 0)) THEN
+CALL L46;
+POP k; POP j; POP i;
+NEXT i;
+L45:
+RETURN;
+L46:
+LET V4 = 1;
+LET A18[0..9] = 016;
+CALL L267;
+DRSCAN V21, A26[0..(V21 - 1)];
+LET A18[0..9] = 01A;
+CALL L267;
+DRSCAN V21, A26[0..(V21 - 1)];
+LET j = V1 - V84;
+FOR i = 0 TO V1;
+IF (((A17[i] & 1) != 0) && ((A17[i] & 4) != 0) &&
+(i != j)) THEN LET A17[i] = A17[i] | 8;
+NEXT i;
+CALL COMPUTE_7K_N_BITS;
+LET V2 = A12[j];
+LET V27 = (V2 - 1) * 2;
+LET i = A49[V27];
+LET V48 = A49[V27 + 1];
+LET V46 = A6[V2];
+IF (V48 < (V46 >> 1)) THEN GOTO L47;
+LET V48 = V46 - V48 - 1;
+L47:
+LET V27 = j + V24 + (16 * V48) + 12;
+FOR V11 = i TO i + 15;
+PUSH i;
+PUSH V27;
+CALL L210;
+CALL L153;
+POP V27;
+POP i;
+IF (A31[V27]) THEN
+LET V86 = V86 | (1 << (V11 - i));
+NEXT V11;
+CALL L51;
+RETURN;
+L51:
+EXPORT "USERCODE", V86;
+INTEGER V85[4];
+FOR i = 0 TO 3;
+LET V27 = 0;
+LET V85[i] = V86 & 15;
+IF (V85[i] > 9) THEN LET V27 = 7;
+LET V85[i] = V85[i] + 48 + V27;
+LET V86 = V86 >> 4;
+NEXT i;
+PRINT "Device #", V84 + 1, " UES code is ",
+CHR$(V85[3]), CHR$(V85[2]),
+CHR$(V85[1]), CHR$(V85[0]);
+RETURN;
+L56:
+PRINT "programming 7K device(s)...";
+CALL L30;
+CALL L300;
+FOR V11 = 1 TO 107;
+CALL L210;
+CALL L236;
+NEXT V11;
+LET V49 = 1;
+FOR V11 = 109 TO (V32 - 1);
+CALL L210;
+CALL L236;
+NEXT V11;
+RETURN;
+L63:
+LET A18[0..9] = A41[0..9];
+CALL L267;
+LET A18[0..9] = 00E;
+CALL L267;
+LET A18[0..9] = 00A;
+CALL L267;
+IF (V58) THEN LET V56 = 1;
+WAIT (V38 * 1000) USEC;
+IF (V58) THEN GOTO L64;
+IF (V82) THEN LET V83 = 20000;
+LET A18[0..9] = 06A;
+CALL L267;
+LET V83 = 5;
+LET A18[0..9] = 06E;
+CALL L267;
+L64:
+LET A18[0..9] = 012;
+CALL L267;
+RETURN;
+L65:
+LET A18[0..9] = A41[0..9];
+CALL L267;
+LET A18[0..9] = 00A;
+CALL L267;
+IF (V58) THEN LET V56 = 1;
+WAIT (V37 * 100) USEC;
+IF (V58) THEN GOTO L66;
+LET A18[0..9] = 06E;
+CALL L267;
+L66:
+LET A18[0..9] = 012;
+CALL L267;
+RETURN;
+L67:
+CALL L31;
+FOR i = 0 TO V1;
+IF (((A17[i] & 1) == 0) || ((A17[i] & 4) == 0))
+THEN GOTO L68;
+IF (V82 && ((A48[i] & 128) == 0))
+THEN LET A17[i] = A17[i] | 8;
+IF (!V82 && ((A48[i] & 128) != 0))
+THEN LET A17[i] = A17[i] | 8;
+L68:
+NEXT i;
+IF (V82) THEN LET A41[0..9] = 066;
+IF (!V82 && V58) THEN LET A41[0..9] = 006;
+RETURN;
+L69:
+LET A18[0..9] = 012;
+CALL L267;
+LET A18[0..9] = 01E;
+CALL L267;
+DRSCAN V16, A30[0..(V16 - 1)];
+L70:
+CALL L67;
+LET b = V58;
+IF (V82) THEN LET V58 = 0;
+CALL L63;
+LET V58 = b;
+IF (!V82) THEN GOTO L71;
+LET V82 = 0;
+GOTO L70;
+L71:
+LET A18[0..9] = 01E;
+CALL L267;
+DRSCAN V16, A29[0..(V16 - 1)];
+IF (DO_PROGRAM) THEN GOTO L72;
+LET V75 = 1;
+FOR V11 = 102 TO 103;
+CALL L210;
+CALL L236;
+NEXT V11;
+LET V75 = 0;
+L72:
+RETURN;
+L76:
+IF (V74) THEN PRINT "blank checking 7K device(s)...";
+IF (!V74) THEN PRINT "verifying 7K device(s)...";
+CALL L30;
+CALL L300;
+CALL L290;
+FOR V11 = 1 TO 101;
+CALL L210;
+CALL L153;
+IF (V42 != 0) THEN LET V11 = 101;
+NEXT V11;
+IF (V42 != 0) THEN GOTO L78;
+IF (V74 && !DO_PROGRAM) THEN GOTO L77;
+FOR V11 = 102 TO 103;
+CALL L210;
+CALL L153;
+IF (V42 != 0) THEN LET V11 = 103;
+NEXT V11;
+L77:
+IF (V42 != 0) THEN GOTO L78;
+FOR V11 = 104 TO 107;
+CALL L210;
+CALL L153;
+IF (V42 != 0) THEN LET V11 = 107;
+NEXT V11;
+IF (V42 != 0) THEN GOTO L78;
+LET V45 = 1;
+FOR V11 = 109 TO 113;
+CALL L210;
+CALL L153;
+IF (V42 != 0) THEN LET V11 = 113;
+NEXT V11;
+IF (V42 != 0) THEN GOTO L78;
+LET V45 = 0;
+FOR V11 = 114 TO (V32 - 1);
+CALL L210;
+CALL L153;
+IF (V42 != 0) THEN LET V11 = V32 - 1;
+NEXT V11;
+L78:
+RETURN;
+L93:
+LET V74 = 1;
+CALL L76;
+LET V74 = 0;
+RETURN;
+L94:
+CALL L30;
+LET V37 = 100;
+LET V38 = 100;
+LET V29 = 1;
+LET V11 = 0;
+CALL L210;
+LET V34 = 1;
+IF (USE_FIXED_ALGORITHM) THEN GOTO L95;
+CALL L153;
+GOTO L96;
+L95:
+CALL COMPUTE_7K_N_BITS;
+FOR i = 0 TO V20 - 1;
+LET A31[i] = 0;
+LET A57[i] = 0;
+NEXT i;
+L96:
+FOR i = V1 TO 0 STEP -1;
+LET A48[i] = 0;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L106;
+LET V68 = 0;
+FOR j = 0 TO i;
+LET V26 = 0;
+LET V2 = A12[j];
+IF (i == j) THEN GOTO L97;
+LET V26 = 1;
+IF (((A17[j] & 1) == 0) ||
+((A17[j] & 4) == 0)) THEN GOTO L97;
+LET V26 = A8[V2] >> 1;
+L97:
+LET V68 = V68 + V26;
+NEXT j;
+FOR j = 0 TO 14;
+LET A16[j] = 0;
+LET V46 = A6[V2];
+LET V47 = j / (V46 << 1);
+LET V48 = (j % (V46 << 1)) >> 1;
+LET V69 = 0;
+IF (V48 < (V46 >> 1)) THEN GOTO L98;
+LET V69 = 1;
+LET V48 = V46 - V48 - 1;
+L98:
+LET V27 = V68 + (((2 * V47) + V69) * V24) +
+(16 * V48) + (8 * (~j & 1));
+FOR k = 0 TO 7;
+IF (USE_FIXED_ALGORITHM) THEN GOTO L99;
+IF (A31[V27 + k]) THEN
+LET A16[j] = A16[j] | (1 << k);
+GOTO L100;
+L99:
+IF ((A54[j << 1] & (1 << k)) != 0) THEN
+LET A31[V27 + k] = 1;
+IF ((A54[(j << 1) + 1] & (1 << k)) != 0) THEN
+LET A57[V27 + k] = 1;
+L100:
+NEXT k;
+IF (USE_FIXED_ALGORITHM) THEN
+LET A16[j] = A54[j << 1];
+NEXT j;
+IF (!USE_FIXED_ALGORITHM) THEN GOTO L101;
+PUSH i;
+CALL L153;
+POP i;
+IF (V39) THEN LET V42 = 2;
+L101:
+IF ((A16[0] != 65) ||
+(A16[1] != 76) ||
+(A16[2] != 84) ||
+(A16[3] != 69) ||
+(A16[4] != 82) ||
+(A16[5] != 65))
+THEN LET V42 = 2;
+IF (V42 != 0) THEN GOTO L106;
+LET V35 = ((A16[6] - 48) * 10) + (A16[7] - 48);
+LET V36 = A16[9] & 31;
+LET V27 = 5 * 3 * (V2 - 1);
+LET V40 = 0;
+LET V72 = 300;
+LET V73 = 100;
+IF ((V36 & 24) == 16) THEN
+LET V40 = 1;
+FOR j = 0 TO (5 - 1);
+IF (V40 ||
+(V35 != A11[V27]) ||
+(V36 != A11[V27 + 1])) THEN
+GOTO L105;
+LET V40 = 1;
+IF ((A11[V27 + 2] & 1) != 1) THEN
+GOTO L102;
+LET V72 = A14[A16[8] & 31];
+LET V73 = A15[(A16[8] >> 5) & 7];
+L102:
+IF ((A11[V27 + 2] & 2) != 2) THEN
+GOTO L103;
+LET k = 14;
+IF (V2 == 2) THEN LET k = 11;
+LET V72 = A14[((A16[k] >> 3) & 31) + 32];
+LET V73 = A15[(A16[k] & 7) + 8];
+L103:
+IF ((A11[V27 + 2] & 4) != 4) THEN
+GOTO L104;
+LET V72 = 500;
+LET V73 = 500;
+L104:
+IF ((A11[V27 + 2] & 128) != 128) THEN
+GOTO L105;
+LET V82 = 1;
+LET A48[i] = A48[i] | 128;
+L105:
+LET V27 = V27 + 3;
+NEXT j;
+LET V27 = 0;
+IF ((V36 & 15) > 9) THEN LET V27 = 7;
+PRINT "Device #", V0 - i ," Silicon ID is ",
+CHR$(A16[0]), CHR$(A16[1]), CHR$(A16[2]), CHR$(A16[3]),
+CHR$(A16[4]), CHR$(A16[5]), CHR$(A16[6]), CHR$(A16[7]),
+"(", CHR$(((V36 >> 4) & 1) + 48),
+CHR$((V36 & 15) + 48 + V27), ")"
+;
+IF (V72 > V37) THEN LET V37 = V72;
+IF (V73 > V38) THEN LET V38 = V73;
+IF (!V40) THEN LET V42 = 3;
+L106:
+NEXT i;
+IF ((V42 == 0) && V82) THEN CALL L31;
+RETURN;
+L149:
+LET A18[0..9] = A19[0..9];
+CALL L267;
+WAIT 15 USEC;
+LET A18[0..9] = A20[0..9];
+CALL L267;
+IF (V34 == 0) THEN GOTO L150;
+IF (!USE_FIXED_ALGORITHM) THEN
+DRSCAN V24, A29[0..(V24 - 1)], CAPTURE A31[V30..V31];
+IF (USE_FIXED_ALGORITHM) THEN
+DRSCAN V24, A29[0..(V24 - 1)], COMPARE A31[V30..V31],
+A57[V30..V31], V40;
+GOTO L152;
+L150:
+IF (V74) THEN GOTO L151;
+DRSCAN V24, A29[0..(V24 - 1)], COMPARE A22[V30..V31],
+A30[0..(V24 - 1)], V40;
+GOTO L152;
+L151:
+DRSCAN V24, A29[0..(V24 - 1)],
+COMPARE A30[0..(V24 - 1)], A30[0..(V24 - 1)],
+V40;
+L152:
+IF (!V40) THEN LET V39 = 1;
+RETURN;
+L153:
+LET V39 = 0;
+LET V40 = 1;
+IF (V10 > 89) THEN GOTO L154;
+LET A18[0..9] = 016;
+CALL L267;
+DRSCAN V21, A26[0..(V21 - 1)];
+LET A18[0..9] = 01A;
+CALL L267;
+DRSCAN V21, A26[0..(V21 - 1)];
+L154:
+IF (V29 == 0) THEN
+LET A19[0..9] = 036;
+IF (V29 == 1) THEN
+LET A19[0..9] = 03A;
+IF (V29 == 2) THEN
+LET A19[0..9] = 032;
+IF (V49) THEN CALL COMPUTE_7K_N_BITS;
+IF (V34 == 1) THEN GOTO L155;
+LET V30 = V15;
+LET V31 = V30 + (V24 - 1);
+GOTO L156;
+L155:
+LET V30 = 0;
+LET V31 = V24 - 1;
+L156:
+LET V81 = 0;
+LET V28 = 4;
+IF (V10 > 88) THEN LET V28 = 0;
+FOR i = 0 TO V28;
+IF (i == V28) THEN LET V81 = 1;
+PUSH i;
+LET A20[0..9] = 022;
+CALL L149;
+IF (V29 != 0) THEN GOTO L157;
+LET A19[0..9] = 032;
+CALL L149;
+LET A19[0..9] = 036;
+L157:
+LET V30 = V30 + V24;
+LET V31 = V31 + V24;
+IF (!V45) THEN GOTO L158;
+LET b = 0;
+CALL L292;
+GOTO L159;
+L158:
+IF (V10 != V51) THEN GOTO L159;
+LET V44 = 1;
+LET b = 0;
+CALL L288;
+L159:
+LET A20[0..9] = 026;
+CALL L149;
+IF (V29 != 0) THEN GOTO L160;
+LET A19[0..9] = 032;
+CALL L149;
+LET A19[0..9] = 036;
+L160:
+LET V30 = V30 + V24;
+LET V31 = V31 + V24;
+IF (!V45) THEN GOTO L161;
+LET b = 1;
+CALL L292;
+GOTO L162;
+L161:
+IF (V10 != V51) THEN GOTO L162;
+LET b = 1;
+CALL L288;
+LET V44 = 0;
+CALL L290;
+L162:
+IF (V81) THEN GOTO L163;
+LET A18[0..9] = 016;
+CALL L267;
+POP i;
+DRSCAN V21, A26[((i + 1) * V21)..(((i + 2) * V21) - 1)];
+PUSH i;
+LET A18[0..9] = 01A;
+CALL L267;
+POP i;
+DRSCAN V21, A26[((i + 1) * V21)..(((i + 2) * V21) - 1)];
+PUSH i;
+L163:
+POP i;
+NEXT i;
+LET V15 = V30;
+IF (!V39 || (V34 == 1)) THEN
+GOTO L164;
+IF (V74) THEN LET V42 = 5;
+IF (!V74) THEN LET V42 = 6;
+L164:
+RETURN;
+L210:
+LET V30 = 0;
+FOR j = 0 TO V1;
+LET V31 = V30;
+IF (((A17[j] & 1) == 0) ||
+((A17[j] & 4) == 0) ||
+((A17[j] & 8) != 0)) THEN GOTO L212;
+LET V2 = A12[j];
+IF (V11 >= (A0[V2] - 108)) THEN GOTO L211;
+LET V31 = V31 + (A0[V2] - 1);
+LET A28[V31 - V11] = 1;
+IF (V11 < 108) THEN LET A28[(107 + V30) - V11] = 1;
+GOTO L212;
+L211:
+IF ((A17[j] & 8) == 0) THEN LET V49 = 1;
+LET A17[j] = A17[j] | 8;
+L212:
+LET V30 = V31 + 1;
+NEXT j;
+LET A18[0..9] = 01E;
+CALL L267;
+DRSCAN V30, A28[0..(V30 - 1)];
+LET V30 = 0;
+FOR j = 0 TO V1;
+LET V31 = V30;
+LET V2 = A12[j];
+IF (((A17[j] & 1) == 0) ||
+((A17[j] & 4) == 0) ||
+((A17[j] & 8) != 0)) THEN GOTO L213;
+LET V31 = V31 + (A0[V2] - 1);
+LET A28[V31 - V11] = 0;
+IF (V11 < 108) THEN LET A28[(107 + V30) - V11] = 0;
+L213:
+LET V30 = V31 + 1;
+NEXT j;
+IF (V49 && (V11 == V52)) THEN
+CALL L300;
+LET V10 = V11;
+RETURN;
+L236:
+LET V30 = V14;
+IF (V49) THEN CALL COMPUTE_7K_N_BITS;
+LET V31 = V30 + (V23 - 1);
+IF (V75) THEN GOTO L237;
+LET A18[0..9] = 016;
+CALL L267;
+DRSCAN V23, A21[V30..V31];
+LET V30 = V30 + V23;
+LET V31 = V31 + V23;
+LET A18[0..9] = 01A;
+CALL L267;
+DRSCAN V23, A21[V30..V31];
+LET V30 = V30 + V23;
+LET V31 = V31 + V23;
+GOTO L238;
+L237:
+LET A18[0..9] = 016;
+CALL L267;
+DRSCAN V23, A29[0..(V23 - 1)];
+LET A18[0..9] = 01A;
+CALL L267;
+DRSCAN V23, A29[0..(V23 - 1)];
+L238:
+CALL L65;
+LET V14 = V30;
+RETURN;
+L252:
+IF (DO_SECURE == 0) THEN GOTO L257;
+CALL L30;
+FOR i = 0 TO V1;
+IF (((A17[i] & V4) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L253;
+IF ((A17[i] & 16) == 0) THEN
+LET A17[i] = A17[i] | 8;
+IF ((A17[i] & 16) != 0) THEN
+LET V75 = 1;
+L253:
+NEXT i;
+IF (!DO_SECURE_ALL && (V75 == 0)) THEN
+GOTO L257;
+IF (DO_SECURE_ALL && (V75 == 0)) THEN
+GOTO L254;
+LET V11 = 108;
+CALL L210;
+CALL L236;
+L254:
+IF (!DO_SECURE_ALL) THEN GOTO L257;
+LET A18[0..9] = 03E;
+CALL L267;
+CALL L30;
+LET V75 = 0;
+FOR i = 0 TO V1;
+IF (((A17[i] & V4) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L256;
+IF ((A17[i] & 16) != 0) THEN GOTO L255;
+LET A17[i] = A17[i] | 16;
+LET V75 = 1;
+GOTO L256;
+L255:
+LET A17[i] = A17[i] & ~16;
+LET A17[i] = A17[i] | 8;
+L256:
+NEXT i;
+IF (V75 == 0) THEN GOTO L257;
+LET V11 = 108;
+CALL L210;
+CALL L236;
+L257:
+LET V75 = 0;
+RETURN;
+L264:
+FOR i = 0 TO V1;
+LET V2 = A12[i];
+IF (((A17[i] & V4) != 0) &&
+((A17[i] & 4) != 0)) THEN
+IF (A0[V2] > V32) THEN
+LET V32 = A0[V2];
+NEXT i;
+LET V32 = V32 - 108;
+RETURN;
+L267:
+LET V41 = 0;
+LET V27 = 0;
+IF (!V56) THEN GOTO L268;
+LET V56 = 0;
+LET V41 = 50;
+IF (!USE_EXTEND_IR_DELAY_METHOD) THEN GOTO L268;
+LET V27 = 50;
+LET A32[0..49] = A30[0..49];
+L268:
+FOR i = 0 TO V1;
+IF ((A17[i] & 8) != 0) THEN GOTO L269;
+IF (((A17[i] & V4) != 0) &&
+((A17[i] & 4) != 0)) THEN GOTO L270;
+LET A33[0..(A25[i] - 1)] = A39[0..(A25[i] - 1)];
+IF (((A17[i] & 1) != 0) &&
+((A17[i] & 4) != 0)) THEN
+LET A33[0..(A25[i] - 1)] = 03E;
+LET A32[V27..(V27 + (A25[i] - 1))] = A33[0..(A25[i] - 1)];
+LET V27 = V27 + A25[i];
+GOTO L271;
+L269:
+LET A32[V27..(V27 + 9)] = 03E;
+LET V27 = V27 + 10;
+GOTO L271;
+L270:
+LET A32[V27..(V27 + 9)] = A18[0..9];
+LET V27 = V27 + 10;
+L271:
+NEXT i;
+IF ((V41 == 0) || USE_EXTEND_IR_DELAY_METHOD) THEN
+GOTO L272;
+STATE DRPAUSE;
+WAIT DRPAUSE, 5 USEC, DRPAUSE;
+L272:
+IRSCAN V27, A32[0..(V27 - 1)];
+WAIT IRPAUSE, V83 USEC, IDLE;
+WAIT 3 CYCLES;
+RETURN;
+COMPUTE_7K_N_BITS:
+LET V23 = 0;
+LET V24 = 0;
+FOR i = 0 TO (V19 - 1);
+LET A30[i] = 1;
+NEXT i;
+FOR i = 0 TO V1;
+LET V25 = 1;
+LET V26 = 1;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0) ||
+((A17[i] & 8) != 0)) THEN GOTO COMPUTE_7K_N_BITS_1;
+LET V2 = A12[i];
+LET V25 = A1[V2];
+LET V26 = A5[V2];
+GOTO COMPUTE_7K_N_BITS_2;
+COMPUTE_7K_N_BITS_1:
+IF (V74) THEN LET A30[V24] = 0;
+COMPUTE_7K_N_BITS_2:
+LET V23 = V23 + V25;
+LET V24 = V24 + V26;
+NEXT i;
+LET V49 = 0;
+RETURN;
+L288:
+LET j = 0;
+FOR i = 0 TO V1;
+LET k = j;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0) ||
+((A17[i] & 8) != 0)) THEN GOTO L289;
+LET V2 = A12[i];
+LET k = k + (A5[V2] - 1);
+IF (V10 != A9[3 * (V2 - 1)]) THEN
+GOTO L289;
+LET V27 = (16 * (A6[V2] -
+A9[(3 * (V2 - 1)) + 2])) -
+A9[(3 * (V2 - 1)) + 1] - 1;
+IF (V43) THEN LET A29[V27 + j] = b;
+IF (V44) THEN LET A30[V27 + j] = b;
+L289:
+LET j = k + 1;
+NEXT i;
+RETURN;
+L290:
+LET j = 317;
+IF (V51 == -1) THEN LET V51 = 0;
+FOR i = 0 TO V1;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L291;
+LET V2 = A12[i];
+IF (V51 >= A9[3 * (V2 - 1)]) THEN
+GOTO L291;
+IF (j > (A9[3 * (V2 - 1)] - V51)) THEN
+LET j = A9[3 * (V2 - 1)] - V51;
+L291:
+NEXT i;
+IF (j != 317) THEN LET V51 = V51 + j;
+IF (j == 317) THEN LET V51 = -1;
+RETURN;
+L292:
+LET j = 0;
+FOR i = 0 TO V1;
+LET k = j;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L293;
+LET V2 = A12[i];
+LET k = k + (A5[V2] - 1);
+LET V27 = (16 * (A6[V2] -
+A10[(2 * (V2 - 1)) + 1])) -
+A10[2 * (V2 - 1)] - 1;
+LET A30[V27 + j] = b;
+L293:
+LET j = k + 1;
+NEXT i;
+RETURN;
+L300:
+LET j = 317;
+FOR i = 0 TO V1;
+IF (((A17[i] & 1) == 0) ||
+((A17[i] & 4) == 0)) THEN GOTO L301;
+LET V2 = A12[i];
+IF (V52 >= (A0[V2] - 108)) THEN
+GOTO L301;
+IF (j > A0[V2]) THEN LET j = A0[V2];
+L301:
+NEXT i;
+IF (j != 317) THEN LET V52 = j - 108;
+IF (j == 317) THEN LET V52 = -1;
+RETURN;
+' END OF FILE
+CRC 84BA;

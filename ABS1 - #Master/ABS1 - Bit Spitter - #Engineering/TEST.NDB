@@ -1,0 +1,44 @@
+NDB006
+The number of symbol table entries is: 2
+The length of the symbol table is: 30
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+.	|LPM_COUNTER:34|
+
+The number of name info structs is : 31
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	Ky&}	!	2	"	?	a1	p
+#	(@>U^	!	2	"	?	t1	o
+$	IeEA	.	461	48	:67	"K
+%	IeEA	.	461	36	:68	"L
+&	IeEA	.	461	21	:69	"M
+'	IeEA	.	461	21	:70	"N
+(	IeEA	.	464	15	:71	"O
+)	IeEA	.	464	15	:72	"P
+*	IeEA	.	473	23	:75	"S
++	IeEA	.	475	50	:77	"U
+,	IeEA	.	482	72	:79	"W
+-	IeEA	.	482	89	:80	"X
+.	IeEA	.	482	121	:81	"Y
+/	IeEA	.	482	121	:82	"Z
+0	IeEA	.	482	130	:83	"[
+1	IeEA	.	482	130	:84	"\
+2	IeEA	.	482	148	:85	"]
+3	IeEA	.	482	113	:86	"^
+4	IeEA	.	482	60	:87	"_
+5	IeEA	.	482	34	:88	"`
+6	IeEA	.	482	34	:89	"a
+7	IeEA	.	490	31	:90	"b
+8	IeEA	.	490	66	:91	"c
+9	IeEA	.	490	66	:92	"d
+:	IeEA	.	490	43	:93	"e
+;	IeEA	.	467	23	and_a0	"Q
+<	IeEA	.	469	50	and_a1	"R
+=	IeEA	.	473	23	and_b0	"T
+>	IeEA	.	475	50	and_b1	"V
+?	L8e}	.	220	8	2	"	?	dffs0	"J
+@	IeE1	.	220	8	dffs1	"I

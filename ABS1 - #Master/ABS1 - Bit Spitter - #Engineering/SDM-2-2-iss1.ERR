@@ -1,0 +1,132 @@
+P-CAD Net List Load Errors
+
+======================================================================
+
+Netlist filename: H:\SDM2\SDM-2-2-iss1.net
+Warning: line 8
+   * Component H10 value mismatch between board (H2X10) and netlist file (H2X10POL)
+Warning: line 24
+   * Component L28 value mismatch between board (YELLOW) and netlist file (RED)
+Warning: line 32
+   * Component L29 value mismatch between board (YELLOW) and netlist file (Green)
+Warning: line 40
+   * Component L26 value mismatch between board (green) and netlist file (YELLOW)
+Warning: line 64
+   * Component L25 value mismatch between board (green) and netlist file (YELLOW)
+Warning: line 112
+   * Component L69 value mismatch between board (YELLOW) and netlist file (Green)
+Warning: line 152
+   * Component L66 value mismatch between board (green) and netlist file (YELLOW)
+Warning: line 160
+   * Component L67 value mismatch between board (green) and netlist file (YELLOW)
+Warning: line 528
+   * Component L70 value mismatch between board (YELLOW) and netlist file (Green)
+Warning: line 984
+   * Component U8 value mismatch between board (MC34164S08) and netlist file ()
+Warning: line 1032
+   * Component L15 value mismatch between board (green) and netlist file (RED)
+Warning: line 1048
+   * Component L17 value mismatch between board (green) and netlist file (RED)
+Warning: line 1056
+   * Component L16 value mismatch between board (green) and netlist file (RED)
+Warning: Net DR0A has less than two nodes.
+Warning: Net TFS0 has less than two nodes.
+Warning: Net DR0B has less than two nodes.
+Warning: Net RFS0 has less than two nodes.
+Warning: Net RCLK0 has less than two nodes.
+Warning: Net TCLK0 has less than two nodes.
+Warning: Net DT0A has less than two nodes.
+Warning: Net DT0B has less than two nodes.
+Warning: Net TCLK1 has less than two nodes.
+Warning: Net RFS1 has less than two nodes.
+Warning: Net RCLK1 has less than two nodes.
+Warning: Net TFS1 has less than two nodes.
+Warning: Net DR1A has less than two nodes.
+Warning: Net DT1A has less than two nodes.
+Warning: Net SDA10 has less than two nodes.
+Warning: Net ~CS_RAM has less than two nodes.
+Warning: Net ~RAS has less than two nodes.
+Warning: Net ~CAS has less than two nodes.
+Warning: Net ~WR_RAM has less than two nodes.
+Warning: Net DQM has less than two nodes.
+Warning: Net RAM_CLKE has less than two nodes.
+Warning: Net RAM_CLK has less than two nodes.
+Warning: Net CS8416_RESET has less than two nodes.
+Warning: Net FLAG0 has less than two nodes.
+Warning: Net FLAG1 has less than two nodes.
+Warning: Net FLAG2 has less than two nodes.
+Warning: Net FLAG3 has less than two nodes.
+Warning: Net FLAG8 has less than two nodes.
+Warning: Net FLAG9 has less than two nodes.
+Warning: Net FLAG10 has less than two nodes.
+Warning: Net FLAG11 has less than two nodes.
+
+----------------------------------------------------------------------
+
+28-Oct-02  16:33                                            Page    1
+
+P-CAD Net List Load Errors
+
+======================================================================
+
+Warning: Net CDIN has less than two nodes.
+Warning: Net CCLK has less than two nodes.
+Warning: Net CDOUT has less than two nodes.
+Warning: Net CS1 has less than two nodes.
+Warning: Net NET00110 has less than two nodes.
+Warning: Net SCLK_IN1 has less than two nodes.
+Warning: Net LRCLK_IN1 has less than two nodes.
+Warning: Net SD_IN1 has less than two nodes.
+Warning: Net SD_OUT1 has less than two nodes.
+SHORTED NETS:
+
+
+Net List Errors:   0
+Net List Warnings: 53
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------
+
+28-Oct-02  16:33                                            Page    2
+

@@ -1,0 +1,872 @@
+Project Information                                            h:\abs1\abs.rpt
+
+MAX+plus II Compiler Report File
+Version 9.6 3/22/2000
+Compiled: 12/20/2005 10:31:43
+
+Copyright (C) 1988-2000 Altera Corporation
+Any megafunction design, and related net list (encrypted or decrypted),
+support information, device programming or simulation file, and any other
+associated documentation or information provided by Altera or a partner
+under Altera's Megafunction Partnership Program may be used only to
+program PLD devices (but not masked PLD devices) from Altera.  Any other
+use of such megafunction design, net list, support information, device
+programming or simulation file, or any other related documentation or
+information is prohibited for any other purpose, including, but not
+limited to modification, reverse engineering, de-compiling, or use with
+any other silicon devices, unless such use is explicitly licensed under
+a separate agreement with Altera or a megafunction partner.  Title to
+the intellectual property, including patents, copyrights, trademarks,
+trade secrets, or maskworks, embodied in any such megafunction design,
+net list, support information, device programming or simulation file, or
+any other related documentation or information provided by Altera or a
+megafunction partner, remains with Altera, the megafunction partner, or
+their respective licensors.  No other licenses, including any licenses
+needed under any third party's intellectual property, are provided herein.
+
+
+
+***** Project compilation was successful
+
+
+
+
+** DEVICE SUMMARY **
+
+Chip/                     Input   Output   Bidir         Shareable
+POF       Device          Pins    Pins     Pins     LCs  Expanders  % Utilized
+
+abs       EPM7064SLC44-7   16       16       0      34      13          53 %
+
+User Pins:                 16       16       0  
+
+
+
+Project Information                                            h:\abs1\abs.rpt
+
+** PIN/LOCATION/CHIP ASSIGNMENTS **
+
+                  Actual                  
+    User       Assignments                
+Assignments   (if different)     Node Name
+
+abs@LC63                          |abs-1:100|a0
+abs@LC50                          |abs-1:100|a1
+abs@LC55                          |abs-1:100|:56
+abs@LC39                          |abs-2:2|LPM_SHIFTREG:111|q0
+abs@LC42                          |abs-2:2|LPM_SHIFTREG:111|q1
+abs@LC37                          |abs-2:2|LPM_SHIFTREG:111|q2
+abs@LC61                          |abs-2:2|LPM_SHIFTREG:111|q3
+abs@LC43                          |abs-2:2|LPM_SHIFTREG:111|q4
+abs@LC60                          |abs-2:2|LPM_SHIFTREG:111|q5
+abs@LC59                          |abs-2:2|LPM_SHIFTREG:111|q6
+abs@LC38                          |abs-2:2|q0
+abs@LC34                          |abs-2:2|q1
+abs@LC44                          |abs-2:2|q2
+abs@LC35                          |abs-2:2|q3
+abs@LC58                          |abs-2:2|:49
+abs@1                             BCYCLE
+abs@12                            DATA0
+abs@11                            DATA1
+abs@9                             DATA2
+abs@8                             DATA3
+abs@6                             DATA4
+abs@5                             DATA5
+abs@4                             DATA6
+abs@44                            DATA7
+abs@27                            EXT-EN
+abs@2                             EXTREF
+abs@28                            q4
+abs@31                            q5
+abs@26                            q6
+abs@33                            sa0
+abs@41                            sa1
+abs@34                            sa2
+abs@36                            sa3
+abs@37                            sa4
+abs@39                            sa5
+abs@40                            sa6
+abs@24                            SCLK
+abs@18                            SCLKA
+abs@29                            SDATA
+abs@17                            SR0
+abs@16                            SR1
+abs@14                            1K
+abs@20                            6M144
+abs@43                            25M576
+abs@25                            33M868
+abs@LC48                          :81
+abs@LC47                          :85
+abs@LC45                          :108
+abs@21                            128FS
+abs@19                            256fs
+
+
+Project Information                                            h:\abs1\abs.rpt
+
+** FILE HIERARCHY **
+
+
+
+|abs-1:100|
+|abs-1:100|lpm_counter:118|
+|abs-2:2|
+|abs-2:2|lpm_counter:3|
+|abs-2:2|lpm_counter:80|
+|abs-2:2|lpm_shiftreg:111|
+|abs-2:2|lpm_shiftreg:111|lpm_constant:ac|
+|abs-2:2|lpm_shiftreg:111|lpm_constant:sc|
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+***** Logic for device 'abs' compiled without errors.
+
+
+
+
+Device: EPM7064SLC44-7
+
+Device Options:
+    Turbo Bit                                    = OFF
+    Security Bit                                 = OFF
+    Enable JTAG Support                        = ON
+    User Code                                  = ffff
+
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** ERROR SUMMARY **
+
+Info: Chip 'abs' in device 'EPM7064SLC44-7' has less than 20% of pins available for future logic changes -- if your project is likely to change, Altera recommends using a larger device
+                        E  B     2           
+            D  D  D     X  C  D  5           
+            A  A  A     T  Y  A  M           
+            T  T  T  V  R  C  T  5  G  s  s  
+            A  A  A  C  E  L  A  7  N  a  a  
+            4  5  6  C  F  E  7  6  D  1  6  
+          -----------------------------------_ 
+        /   6  5  4  3  2  1 44 43 42 41 40   | 
+  #TDI |  7                                39 | sa5 
+ DATA3 |  8                                38 | #TDO 
+ DATA2 |  9                                37 | sa4 
+   GND | 10                                36 | sa3 
+ DATA1 | 11                                35 | VCC 
+ DATA0 | 12         EPM7064SLC44-7         34 | sa2 
+  #TMS | 13                                33 | sa0 
+    1K | 14                                32 | #TCK 
+   VCC | 15                                31 | q5 
+   SR1 | 16                                30 | GND 
+   SR0 | 17                                29 | SDATA 
+       |_  18 19 20 21 22 23 24 25 26 27 28  _| 
+         ------------------------------------ 
+            S  2  6  1  G  V  S  3  q  E  q  
+            C  5  M  2  N  C  C  3  6  X  4  
+            L  6  1  8  D  C  L  M     T     
+            K  f  4  F        K  8     -     
+            A  s  4  S           6     E     
+                                 8     N     
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCC = Dedicated power pin, which MUST be connected to VCC.
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+^ = Dedicated configuration pin.
++ = Reserved configuration pin, which is tri-stated during user mode.
+* = Reserved configuration pin, which drives out in user mode.
+PDn = Power Down pin. 
+@ = Special-purpose pin. 
+# = JTAG Boundary-Scan Testing/In-System Programming or Configuration Pin. The JTAG inputs TMS and TDI should be tied to VCC and TCK should be tied to GND when not in use.
+& = JTAG pin used for I/O. When used as user I/O, JTAG pins must be kept stable before and during configuration.  JTAG pin stability prevents accidental loading of JTAG instructions.
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** RESOURCE USAGE **
+
+                                                Shareable     External
+Logic Array Block     Logic Cells   I/O Pins    Expanders   Interconnect
+
+A:     LC1 - LC16     0/16(  0%)   8/ 8(100%)   0/16(  0%)   0/36(  0%) 
+B:    LC17 - LC32     4/16( 25%)   8/ 8(100%)   1/16(  6%)   9/36( 25%) 
+C:    LC33 - LC48    16/16(100%)   8/ 8(100%)   9/16( 56%)  22/36( 61%) 
+D:    LC49 - LC64    14/16( 87%)   8/ 8(100%)  13/16( 81%)  27/36( 75%) 
+
+
+Total dedicated input pins used:                 4/4      (100%)
+Total I/O pins used:                            32/32     (100%)
+Total logic cells used:                         34/64     ( 53%)
+Total shareable expanders used:                 13/64     ( 20%)
+Total Turbo logic cells used:                    0/64     (  0%)
+Total shareable expanders not available (n/a):  10/64     ( 15%)
+Average fan-in:                                  5.64
+Total fan-in:                                   192
+
+Total input pins required:                      16
+Total fast input logic cells required:           0
+Total output pins required:                     16
+Total bidirectional pins required:               0
+Total reserved pins required                     4
+Total logic cells required:                     34
+Total flipflops required:                       30
+Total product terms required:                  126
+Total logic cells lending parallel expanders:    0
+Total shareable expanders in database:          10
+
+Synthesized logic cells:                         0/  64   (  0%)
+
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** INPUTS **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+   1      -   -       INPUT               0      0   0    0    0    1    7  BCYCLE
+  12    (1)  (A)      INPUT               0      0   0    0    0    0    1  DATA0
+  11    (3)  (A)      INPUT               0      0   0    0    0    0    1  DATA1
+   9    (4)  (A)      INPUT               0      0   0    0    0    0    1  DATA2
+   8    (5)  (A)      INPUT               0      0   0    0    0    0    1  DATA3
+   6   (11)  (A)      INPUT               0      0   0    0    0    0    1  DATA4
+   5   (14)  (A)      INPUT               0      0   0    0    0    0    1  DATA5
+   4   (16)  (A)      INPUT               0      0   0    0    0    0    1  DATA6
+  44      -   -       INPUT               0      0   0    0    0    1    0  DATA7
+  27   (37)  (C)      INPUT               0      0   0    0    0    1    0  EXT-EN
+   2      -   -       INPUT               0      0   0    0    0    1    0  EXTREF
+  17   (24)  (B)      INPUT               0      0   0    0    0    1    3  SR0
+  16   (25)  (B)      INPUT               0      0   0    0    0    1    3  SR1
+  14   (30)  (B)      INPUT               0      0   0    0    0    0    1  1K
+  43      -   -       INPUT               0      0   0    0    0    0    3  25M576
+  25   (35)  (C)      INPUT               0      0   0    0    0    0    2  33M868
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** OUTPUTS **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+  28     40    C         FF        !      0      0   0    0    5    2    3  q4 (|abs-2:2|LPM_COUNTER:3|dffs4)
+  31     46    C         FF        !      0      0   0    0    6    1    3  q5 (|abs-2:2|LPM_COUNTER:3|dffs5)
+  26     36    C         FF               0      0   0    0    7    8    7  q6 (|abs-2:2|LPM_COUNTER:3|dffs6)
+  33     49    D         FF               0      0   0    0    2    6    0  sa0 (|abs-2:2|LPM_COUNTER:80|dffs0)
+  41     64    D         FF               0      0   0    0    3    5    0  sa1 (|abs-2:2|LPM_COUNTER:80|dffs1)
+  34     51    D         FF               0      0   0    0    4    4    1  sa2 (|abs-2:2|LPM_COUNTER:80|dffs2)
+  36     52    D         FF               0      0   0    0    5    3    1  sa3 (|abs-2:2|LPM_COUNTER:80|dffs3)
+  37     53    D         FF               0      0   0    0    6    2    1  sa4 (|abs-2:2|LPM_COUNTER:80|dffs4)
+  39     57    D         FF               0      0   0    0    7    1    1  sa5 (|abs-2:2|LPM_COUNTER:80|dffs5)
+  40     62    D         FF               0      0   0    0    8    0    1  sa6 (|abs-2:2|LPM_COUNTER:80|dffs6)
+  24     33    C     OUTPUT               0      0   0    0    5    2    7  SCLK (|abs-2:2|:84)
+  18     21    B     OUTPUT       /       0      0   0    0    2    0    2  SCLKA
+  29     41    C         FF               4      3   1    2    6    0    0  SDATA (|abs-2:2|LPM_SHIFTREG:111|dffs7)
+  20     19    B         FF        !      0      0   0    0    1    0    0  6M144
+  21     17    B         FF               0      0   0    0    1    4    4  128FS
+  19     20    B     OUTPUT        !      1      0   1    4    2    1    0  256fs (|abs-1:100|:128)
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** BURIED LOGIC **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+   -     63    D       DFFE               4      4   0    4    2    0    2  |abs-1:100|a0 (|abs-1:100|LPM_COUNTER:118|dffs0)
+   -     50    D       DFFE               4      4   0    4    2    1    2  |abs-1:100|a1 (|abs-1:100|LPM_COUNTER:118|dffs1)
+   -     55    D       TFFE               0      0   0    1    0    2    0  |abs-1:100|:56
+   -     38    C       TFFE               0      0   0    0    1    4    3  |abs-2:2|q0 (|abs-2:2|LPM_COUNTER:3|dffs0)
+   -     34    C       TFFE               0      0   0    0    2    5    9  |abs-2:2|q1 (|abs-2:2|LPM_COUNTER:3|dffs1)
+   -     44    C       TFFE               0      0   0    0    3    5    8  |abs-2:2|q2 (|abs-2:2|LPM_COUNTER:3|dffs2)
+ (25)    35    C       TFFE               0      0   0    0    4    5    7  |abs-2:2|q3 (|abs-2:2|LPM_COUNTER:3|dffs3)
+   -     39    C       DFFE               4      3   1    2    5    0    1  |abs-2:2|LPM_SHIFTREG:111|q0 (|abs-2:2|LPM_SHIFTREG:111|dffs0)
+   -     42    C       DFFE               4      3   1    2    6    0    1  |abs-2:2|LPM_SHIFTREG:111|q1 (|abs-2:2|LPM_SHIFTREG:111|dffs1)
+ (27)    37    C       DFFE               4      3   1    2    6    0    1  |abs-2:2|LPM_SHIFTREG:111|q2 (|abs-2:2|LPM_SHIFTREG:111|dffs2)
+   -     61    D       DFFE               4      3   1    2    6    0    1  |abs-2:2|LPM_SHIFTREG:111|q3 (|abs-2:2|LPM_SHIFTREG:111|dffs3)
+   -     43    C       DFFE               4      3   1    2    6    0    1  |abs-2:2|LPM_SHIFTREG:111|q4 (|abs-2:2|LPM_SHIFTREG:111|dffs4)
+   -     60    D       DFFE               4      3   1    2    6    0    1  |abs-2:2|LPM_SHIFTREG:111|q5 (|abs-2:2|LPM_SHIFTREG:111|dffs5)
+   -     59    D       DFFE               4      3   1    2    6    1    0  |abs-2:2|LPM_SHIFTREG:111|q6 (|abs-2:2|LPM_SHIFTREG:111|dffs6)
+   -     58    D        XOR        !      3      0   1    3    5    7    0  |abs-2:2|:49
+ (32)    48    C       TFFE               1      0   0    0    4    0    1  :81
+   -     47    C       TFFE               0      0   0    0    3    0    2  :85
+   -     45    C       DFFE               0      0   0    0    4    1    0  :108
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'B':
+
+                 Logic cells placed in LAB 'B'
+        +------- LC21 SCLKA
+        | +----- LC19 6M144
+        | | +--- LC17 128FS
+        | | | +- LC20 256fs
+        | | | | 
+        | | | |   Other LABs fed by signals
+        | | | |   that feed LAB 'B'
+LC      | | | | | A B C D |     Logic cells that feed LAB 'B':
+LC20 -> - - * - | - * - - | <-- 256fs
+
+Pin
+1    -> - - - - | - - * * | <-- BCYCLE
+44   -> - - - - | - - * - | <-- DATA7
+27   -> - - - * | - * - - | <-- EXT-EN
+2    -> - - - * | - * - - | <-- EXTREF
+17   -> - - - * | - * - * | <-- SR0
+16   -> - - - * | - * - * | <-- SR1
+43   -> - - - - | - - - * | <-- 25M576
+LC50 -> - - - * | - * - * | <-- |abs-1:100|a1
+LC55 -> - * - * | - * - - | <-- |abs-1:100|:56
+LC33 -> * - - - | - * * * | <-- SCLK
+LC45 -> * - - - | - * - - | <-- :108
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'C':
+
+                                         Logic cells placed in LAB 'C'
+        +------------------------------- LC38 |abs-2:2|q0
+        | +----------------------------- LC34 |abs-2:2|q1
+        | | +--------------------------- LC44 |abs-2:2|q2
+        | | | +------------------------- LC35 |abs-2:2|q3
+        | | | | +----------------------- LC39 |abs-2:2|LPM_SHIFTREG:111|q0
+        | | | | | +--------------------- LC42 |abs-2:2|LPM_SHIFTREG:111|q1
+        | | | | | | +------------------- LC37 |abs-2:2|LPM_SHIFTREG:111|q2
+        | | | | | | | +----------------- LC43 |abs-2:2|LPM_SHIFTREG:111|q4
+        | | | | | | | | +--------------- LC40 q4
+        | | | | | | | | | +------------- LC46 q5
+        | | | | | | | | | | +----------- LC36 q6
+        | | | | | | | | | | | +--------- LC33 SCLK
+        | | | | | | | | | | | | +------- LC41 SDATA
+        | | | | | | | | | | | | | +----- LC48 :81
+        | | | | | | | | | | | | | | +--- LC47 :85
+        | | | | | | | | | | | | | | | +- LC45 :108
+        | | | | | | | | | | | | | | | | 
+        | | | | | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | | | | | |   that feed LAB 'C'
+LC      | | | | | | | | | | | | | | | | | A B C D |     Logic cells that feed LAB 'C':
+LC38 -> * * * * - - - - * * * * - - - - | - - * - | <-- |abs-2:2|q0
+LC34 -> - * * * * * * * * * * * * - - - | - - * * | <-- |abs-2:2|q1
+LC44 -> - - * * * * * * * * * * * - - - | - - * * | <-- |abs-2:2|q2
+LC35 -> - - - * * * * * * * * * * - - - | - - * * | <-- |abs-2:2|q3
+LC39 -> - - - - - * - - - - - - - - - - | - - * - | <-- |abs-2:2|LPM_SHIFTREG:111|q0
+LC42 -> - - - - - - * - - - - - - - - - | - - * - | <-- |abs-2:2|LPM_SHIFTREG:111|q1
+LC40 -> - - - - - - - - * * * - - * * * | - - * - | <-- q4
+LC46 -> - - - - - - - - - * * - - * * * | - - * - | <-- q5
+LC36 -> - - - - * * * * - - * - * - - - | - - * * | <-- q6
+LC33 -> - - - - * * * * - - - - * - - - | - * * * | <-- SCLK
+LC48 -> - - - - - - - - - - - - - * * - | - - * - | <-- :81
+LC47 -> - - - - - - - - - - - - - * * * | - - * - | <-- :85
+
+Pin
+1    -> - - - - * * * * - - - - * - - - | - - * * | <-- BCYCLE
+12   -> - - - - * - - - - - - - - - - - | - - * - | <-- DATA0
+11   -> - - - - - * - - - - - - - - - - | - - * - | <-- DATA1
+9    -> - - - - - - * - - - - - - - - - | - - * - | <-- DATA2
+6    -> - - - - - - - * - - - - - - - - | - - * - | <-- DATA4
+44   -> - - - - - - - - - - - - * - - - | - - * - | <-- DATA7
+2    -> - - - - - - - - - - - - - - - - | - * - - | <-- EXTREF
+43   -> - - - - - - - - - - - - - - - - | - - - * | <-- 25M576
+LC61 -> - - - - - - - * - - - - - - - - | - - * - | <-- |abs-2:2|LPM_SHIFTREG:111|q3
+LC59 -> - - - - - - - - - - - - * - - - | - - * - | <-- |abs-2:2|LPM_SHIFTREG:111|q6
+LC21 -> - - - - - - - - - - - - - * - * | - - * - | <-- SCLKA
+LC17 -> * * * * - - - - * * * * - - - - | - - * - | <-- 128FS
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'D':
+
+                                     Logic cells placed in LAB 'D'
+        +--------------------------- LC63 |abs-1:100|a0
+        | +------------------------- LC50 |abs-1:100|a1
+        | | +----------------------- LC55 |abs-1:100|:56
+        | | | +--------------------- LC61 |abs-2:2|LPM_SHIFTREG:111|q3
+        | | | | +------------------- LC60 |abs-2:2|LPM_SHIFTREG:111|q5
+        | | | | | +----------------- LC59 |abs-2:2|LPM_SHIFTREG:111|q6
+        | | | | | | +--------------- LC58 |abs-2:2|:49
+        | | | | | | | +------------- LC49 sa0
+        | | | | | | | | +----------- LC64 sa1
+        | | | | | | | | | +--------- LC51 sa2
+        | | | | | | | | | | +------- LC52 sa3
+        | | | | | | | | | | | +----- LC53 sa4
+        | | | | | | | | | | | | +--- LC57 sa5
+        | | | | | | | | | | | | | +- LC62 sa6
+        | | | | | | | | | | | | | | 
+        | | | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | | | |   that feed LAB 'D'
+LC      | | | | | | | | | | | | | | | A B C D |     Logic cells that feed LAB 'D':
+LC63 -> * * - - - - - - - - - - - - | - - - * | <-- |abs-1:100|a0
+LC50 -> * * - - - - - - - - - - - - | - * - * | <-- |abs-1:100|a1
+LC60 -> - - - - - * - - - - - - - - | - - - * | <-- |abs-2:2|LPM_SHIFTREG:111|q5
+LC58 -> - - - - - - - * * * * * * * | - - - * | <-- |abs-2:2|:49
+LC49 -> - - - - - - - * * * * * * * | - - - * | <-- sa0
+LC64 -> - - - - - - - - * * * * * * | - - - * | <-- sa1
+LC51 -> - - - - - - * - - * * * * * | - - - * | <-- sa2
+LC52 -> - - - - - - * - - - * * * * | - - - * | <-- sa3
+LC53 -> - - - - - - * - - - - * * * | - - - * | <-- sa4
+LC57 -> - - - - - - * - - - - - * * | - - - * | <-- sa5
+LC62 -> - - - - - - * - - - - - - * | - - - * | <-- sa6
+
+Pin
+1    -> - - - * * * - - - - - - - - | - - * * | <-- BCYCLE
+8    -> - - - * - - - - - - - - - - | - - - * | <-- DATA3
+5    -> - - - - * - - - - - - - - - | - - - * | <-- DATA5
+4    -> - - - - - * - - - - - - - - | - - - * | <-- DATA6
+44   -> - - - - - - - - - - - - - - | - - * - | <-- DATA7
+2    -> - - - - - - - - - - - - - - | - * - - | <-- EXTREF
+17   -> * * - - - - * - - - - - - - | - * - * | <-- SR0
+16   -> * * - - - - * - - - - - - - | - * - * | <-- SR1
+14   -> - - - - - - * - - - - - - - | - - - * | <-- 1K
+43   -> * * * - - - - - - - - - - - | - - - * | <-- 25M576
+25   -> * * - - - - - - - - - - - - | - - - * | <-- 33M868
+LC34 -> - - - * * * - - - - - - - - | - - * * | <-- |abs-2:2|q1
+LC44 -> - - - * * * - - - - - - - - | - - * * | <-- |abs-2:2|q2
+LC35 -> - - - * * * - - - - - - - - | - - * * | <-- |abs-2:2|q3
+LC37 -> - - - * - - - - - - - - - - | - - - * | <-- |abs-2:2|LPM_SHIFTREG:111|q2
+LC43 -> - - - - * - - - - - - - - - | - - - * | <-- |abs-2:2|LPM_SHIFTREG:111|q4
+LC36 -> - - - * * * - * * * * * * * | - - * * | <-- q6
+LC33 -> - - - * * * - - - - - - - - | - * * * | <-- SCLK
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:                                   h:\abs1\abs.rpt
+abs
+
+** EQUATIONS **
+
+BCYCLE   : INPUT;
+DATA0    : INPUT;
+DATA1    : INPUT;
+DATA2    : INPUT;
+DATA3    : INPUT;
+DATA4    : INPUT;
+DATA5    : INPUT;
+DATA6    : INPUT;
+DATA7    : INPUT;
+EXT-EN   : INPUT;
+EXTREF   : INPUT;
+SR0      : INPUT;
+SR1      : INPUT;
+1K       : INPUT;
+25M576   : INPUT;
+33M868   : INPUT;
+
+-- Node name is 'q4' = '|abs-2:2.q4' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'q4', type is output 
+q4       = _LC040~NOT;
+_LC040~NOT = TFFE( _EQ001, !128FS,  VCC,  VCC,  VCC);
+  _EQ001 =  _LC034 &  _LC035 &  _LC038 &  _LC044;
+
+-- Node name is 'q5' = '|abs-2:2.q5' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'q5', type is output 
+q5       = _LC046~NOT;
+_LC046~NOT = TFFE( _EQ002, !128FS,  VCC,  VCC,  VCC);
+  _EQ002 =  _LC034 &  _LC035 &  _LC038 &  _LC044 & !q4;
+
+-- Node name is 'q6' = '|abs-2:2.q6' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'q6', type is output 
+ q6      = TFFE( _EQ003, !128FS,  VCC,  VCC,  VCC);
+  _EQ003 =  _LC034 &  _LC035 &  _LC038 &  _LC044 & !q4 & !q5;
+
+-- Node name is 'sa0' = '|abs-2:2.sa0' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa0', type is output 
+ sa0     = TFFE( VCC,  q6, !_LC058,  VCC,  VCC);
+
+-- Node name is 'sa1' = '|abs-2:2.sa1' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa1', type is output 
+ sa1     = TFFE( sa0,  q6, !_LC058,  VCC,  VCC);
+
+-- Node name is 'sa2' = '|abs-2:2.sa2' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa2', type is output 
+ sa2     = TFFE( _EQ004,  q6, !_LC058,  VCC,  VCC);
+  _EQ004 =  sa0 &  sa1;
+
+-- Node name is 'sa3' = '|abs-2:2.sa3' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa3', type is output 
+ sa3     = TFFE( _EQ005,  q6, !_LC058,  VCC,  VCC);
+  _EQ005 =  sa0 &  sa1 &  sa2;
+
+-- Node name is 'sa4' = '|abs-2:2.sa4' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa4', type is output 
+ sa4     = TFFE( _EQ006,  q6, !_LC058,  VCC,  VCC);
+  _EQ006 =  sa0 &  sa1 &  sa2 &  sa3;
+
+-- Node name is 'sa5' = '|abs-2:2.sa5' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa5', type is output 
+ sa5     = TFFE( _EQ007,  q6, !_LC058,  VCC,  VCC);
+  _EQ007 =  sa0 &  sa1 &  sa2 &  sa3 &  sa4;
+
+-- Node name is 'sa6' = '|abs-2:2.sa6' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is 'sa6', type is output 
+ sa6     = TFFE( _EQ008,  q6, !_LC058,  VCC,  VCC);
+  _EQ008 =  sa0 &  sa1 &  sa2 &  sa3 &  sa4 &  sa5;
+
+-- Node name is 'SCLK' = '|abs-2:2.sclk' 
+-- Equation name is 'SCLK', type is output 
+ SCLK    = LCELL( _EQ009 $  GND);
+  _EQ009 = !_LC044 &  128FS
+         # !_LC034 &  128FS
+         # !_LC038 &  128FS
+         # !_LC035;
+
+-- Node name is 'SCLKA' = ':77' 
+-- Equation name is 'SCLKA', type is output 
+ SCLKA   = LCELL( _EQ010 $  GND);
+  _EQ010 = !SCLK
+         # !_LC045;
+
+-- Node name is 'SDATA' = '|abs-2:2.SDATA' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is 'SDATA', type is output 
+ SDATA   = DFFE( _EQ011 $  GND,  _EQ012, !_EQ013,  VCC,  VCC);
+  _EQ011 =  _LC035 &  _LC059
+         #  _LC044 &  _LC059
+         #  DATA7 & !_LC035 & !_LC044;
+  _EQ012 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ013 =  BCYCLE & !q6;
+
+-- Node name is '6M144' = '|abs-1:100|:60' 
+-- Equation name is '6M144', type is output 
+6M144    = _LC019~NOT;
+_LC019~NOT = TFFE( VCC, !_LC055,  VCC,  VCC,  VCC);
+
+-- Node name is '128FS' = ':65' 
+-- Equation name is '128FS', type is output 
+ 128FS   = TFFE( VCC, !256fs,  VCC,  VCC,  VCC);
+
+-- Node name is '256fs' = '|abs-1:100.256fs' 
+-- Equation name is '256fs', type is output 
+256fs    = _LC020~NOT;
+_LC020~NOT = LCELL( _EQ014 $  GND);
+  _EQ014 = !EXT-EN & !_LC055 & !SR0 & !SR1
+         #  EXT-EN & !EXTREF & !SR1
+         #  EXT-EN & !EXTREF & !SR0
+         # !EXT-EN & !_LC050 & !SR0 &  SR1
+         # !EXT-EN & !_LC050 &  SR0 & !SR1;
+
+-- Node name is '|abs-1:100|LPM_COUNTER:118|dffs0' = '|abs-1:100|a0' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC063', type is buried 
+_LC063   = DFFE( _EQ015 $  GND,  _EQ016,  VCC,  VCC,  VCC);
+  _EQ015 = !_LC050 & !_LC063;
+  _EQ016 =  _X004 &  _X005 &  _X006 &  _X007;
+  _X004  = EXP( SR0 &  SR1);
+  _X005  = EXP( SR1 & !25M576);
+  _X006  = EXP(!SR0 & !SR1);
+  _X007  = EXP(!SR1 & !33M868);
+
+-- Node name is '|abs-1:100|LPM_COUNTER:118|dffs1' = '|abs-1:100|a1' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC050', type is buried 
+_LC050   = DFFE( _EQ017 $  GND,  _EQ018,  VCC,  VCC,  VCC);
+  _EQ017 = !_LC050 &  _LC063;
+  _EQ018 =  _X004 &  _X005 &  _X006 &  _X007;
+  _X004  = EXP( SR0 &  SR1);
+  _X005  = EXP( SR1 & !25M576);
+  _X006  = EXP(!SR0 & !SR1);
+  _X007  = EXP(!SR1 & !33M868);
+
+-- Node name is '|abs-1:100|:56' 
+-- Equation name is '_LC055', type is buried 
+_LC055   = TFFE( VCC,  25M576,  VCC,  VCC,  VCC);
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs0' = '|abs-2:2|LPM_SHIFTREG:111|q0' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC039', type is buried 
+_LC039   = DFFE( _EQ019 $  GND,  _EQ020, !_EQ021,  VCC,  VCC);
+  _EQ019 =  _LC044
+         #  _LC035
+         #  DATA0;
+  _EQ020 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ021 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs1' = '|abs-2:2|LPM_SHIFTREG:111|q1' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC042', type is buried 
+_LC042   = DFFE( _EQ022 $  GND,  _EQ023, !_EQ024,  VCC,  VCC);
+  _EQ022 =  _LC035 &  _LC039
+         #  _LC039 &  _LC044
+         #  DATA1 & !_LC035 & !_LC044;
+  _EQ023 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ024 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs2' = '|abs-2:2|LPM_SHIFTREG:111|q2' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC037', type is buried 
+_LC037   = DFFE( _EQ025 $  GND,  _EQ026, !_EQ027,  VCC,  VCC);
+  _EQ025 =  _LC035 &  _LC042
+         #  _LC042 &  _LC044
+         #  DATA2 & !_LC035 & !_LC044;
+  _EQ026 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ027 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs3' = '|abs-2:2|LPM_SHIFTREG:111|q3' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC061', type is buried 
+_LC061   = DFFE( _EQ028 $  GND,  _EQ029, !_EQ030,  VCC,  VCC);
+  _EQ028 =  _LC035 &  _LC037
+         #  _LC037 &  _LC044
+         #  DATA3 & !_LC035 & !_LC044;
+  _EQ029 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ030 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs4' = '|abs-2:2|LPM_SHIFTREG:111|q4' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC043', type is buried 
+_LC043   = DFFE( _EQ031 $  GND,  _EQ032, !_EQ033,  VCC,  VCC);
+  _EQ031 =  _LC035 &  _LC061
+         #  _LC044 &  _LC061
+         #  DATA4 & !_LC035 & !_LC044;
+  _EQ032 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ033 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs5' = '|abs-2:2|LPM_SHIFTREG:111|q5' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC060', type is buried 
+_LC060   = DFFE( _EQ034 $  GND,  _EQ035, !_EQ036,  VCC,  VCC);
+  _EQ034 =  _LC035 &  _LC043
+         #  _LC043 &  _LC044
+         #  DATA5 & !_LC035 & !_LC044;
+  _EQ035 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ036 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_SHIFTREG:111|dffs6' = '|abs-2:2|LPM_SHIFTREG:111|q6' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC059', type is buried 
+_LC059   = DFFE( _EQ037 $  GND,  _EQ038, !_EQ039,  VCC,  VCC);
+  _EQ037 =  _LC035 &  _LC060
+         #  _LC044 &  _LC060
+         #  DATA6 & !_LC035 & !_LC044;
+  _EQ038 =  _X001 &  _X002 &  _X003;
+  _X001  = EXP( _LC044 & !SCLK);
+  _X002  = EXP( _LC035 & !SCLK);
+  _X003  = EXP(!_LC034 & !_LC035 & !_LC044);
+  _EQ039 =  BCYCLE & !q6;
+
+-- Node name is '|abs-2:2|LPM_COUNTER:3|dffs0' = '|abs-2:2|q0' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC038', type is buried 
+_LC038   = TFFE( VCC, !128FS,  VCC,  VCC,  VCC);
+
+-- Node name is '|abs-2:2|LPM_COUNTER:3|dffs1' = '|abs-2:2|q1' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC034', type is buried 
+_LC034   = TFFE( _LC038, !128FS,  VCC,  VCC,  VCC);
+
+-- Node name is '|abs-2:2|LPM_COUNTER:3|dffs2' = '|abs-2:2|q2' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC044', type is buried 
+_LC044   = TFFE(!_EQ040, !128FS,  VCC,  VCC,  VCC);
+  _EQ040 = !_LC038
+         # !_LC034;
+
+-- Node name is '|abs-2:2|LPM_COUNTER:3|dffs3' = '|abs-2:2|q3' from file "lpm_counter.tdf" line 220, column 8
+-- Equation name is '_LC035', type is buried 
+_LC035   = TFFE(!_EQ041, !128FS,  VCC,  VCC,  VCC);
+  _EQ041 = !_LC038
+         # !_LC044
+         # !_LC034;
+
+-- Node name is '|abs-2:2|:49' 
+-- Equation name is '_LC058', type is buried 
+!_LC058  = _LC058~NOT;
+_LC058~NOT = LCELL( _EQ042 $  _EQ043);
+  _EQ042 =  sa2 &  sa3 &  sa5 &  SR0 & !SR1 &  _X008 &  _X009 &  1K
+         #  sa4 &  sa5 &  sa6 &  SR0 & !SR1 &  _X008 &  _X009
+         #  sa3 &  sa4 &  sa5 &  sa6 & !SR1 &  _X008 &  _X009
+         #  sa4 &  sa5 & !SR0 &  _X008 &  _X009 &  1K;
+  _X008  = EXP( sa5 & !SR0 &  SR1 &  1K);
+  _X009  = EXP( sa4 &  sa6 & !SR0 &  SR1);
+  _EQ043 =  _X008 &  _X009;
+  _X008  = EXP( sa5 & !SR0 &  SR1 &  1K);
+  _X009  = EXP( sa4 &  sa6 & !SR0 &  SR1);
+
+-- Node name is ':81' 
+-- Equation name is '_LC048', type is buried 
+_LC048   = TFFE( VCC,  _EQ044, !_EQ045,  VCC,  VCC);
+  _EQ044 =  _X010;
+  _X010  = EXP(!_LC047 &  q4 & !q5 &  SCLKA);
+  _EQ045 =  q4 &  q5;
+
+-- Node name is ':85' 
+-- Equation name is '_LC047', type is buried 
+_LC047   = TFFE( VCC, !_LC048, !_EQ046,  VCC,  VCC);
+  _EQ046 =  q4 &  q5;
+
+-- Node name is ':108' 
+-- Equation name is '_LC045', type is buried 
+_LC045   = DFFE( GND $  GND,  _EQ047,  VCC, !_EQ048,  VCC);
+  _EQ047 =  _LC047 &  SCLKA;
+  _EQ048 =  q4 &  q5;
+
+
+
+--     Shareable expanders that are duplicated in multiple LABs:
+--    _X001 occurs in LABs C, D
+--    _X002 occurs in LABs C, D
+--    _X003 occurs in LABs C, D
+
+
+
+
+Project Information                                            h:\abs1\abs.rpt
+
+** COMPILATION SETTINGS & TIMES **
+
+Processing Menu Commands
+------------------------
+
+Design Doctor                             = off
+
+Logic Synthesis:
+
+   Synthesis Type Used                    = Multi-Level
+
+   Default Synthesis Style                = NORMAL
+
+      Logic option settings in 'NORMAL' style for 'MAX7000S' family
+
+      DECOMPOSE_GATES                     = on
+      DUPLICATE_LOGIC_EXTRACTION          = on
+      MINIMIZATION                        = full
+      MULTI_LEVEL_FACTORING               = on
+      NOT_GATE_PUSH_BACK                  = on
+      PARALLEL_EXPANDERS                  = off
+      REDUCE_LOGIC                        = on
+      REFACTORIZATION                     = on
+      REGISTER_OPTIMIZATION               = on
+      RESYNTHESIZE_NETWORK                = on
+      SLOW_SLEW_RATE                      = off
+      SOFT_BUFFER_INSERTION               = on
+      SUBFACTOR_EXTRACTION                = on
+      TURBO_BIT                           = off
+      XOR_SYNTHESIS                       = on
+      IGNORE_SOFT_BUFFERS                 = off
+      USE_LPM_FOR_AHDL_OPERATORS          = off
+
+   Other logic synthesis settings:
+
+      Automatic Global Clock              = on
+      Automatic Global Clear              = on
+      Automatic Global Preset             = on
+      Automatic Global Output Enable      = on
+      Automatic Fast I/O                  = off
+      Automatic Register Packing          = off
+      Automatic Open-Drain Pins           = off
+      Automatic Implement in EAB          = off
+      One-Hot State Machine Encoding      = off
+      Optimize                            = 5
+
+Default Timing Specifications: None
+
+Cut All Bidir Feedback Timing Paths       = on
+Cut All Clear & Preset Timing Paths       = on
+
+Ignore Timing Assignments                 = off
+
+Functional SNF Extractor                  = off
+
+Linked SNF Extractor                      = off
+Timing SNF Extractor                      = on
+Optimize Timing SNF                       = off
+Generate AHDL TDO File                    = off
+Fitter Settings                           = NORMAL
+Smart Recompile                           = off
+Total Recompile                           = off
+
+Interfaces Menu Commands
+------------------------
+
+EDIF Netlist Writer                       = off
+Verilog Netlist Writer                    = off
+VHDL Netlist Writer                       = off
+
+Compilation Times
+-----------------
+
+   Compiler Netlist Extractor             00:00:01
+   Database Builder                       00:00:02
+   Logic Synthesizer                      00:00:04
+   Partitioner                            00:00:02
+   Fitter                                 00:00:02
+   Timing SNF Extractor                   00:00:02
+   Assembler                              00:00:13
+   --------------------------             --------
+   Total Time                             00:00:26
+
+
+Memory Allocated
+-----------------
+
+Peak memory allocated during compilation  = 4,633K

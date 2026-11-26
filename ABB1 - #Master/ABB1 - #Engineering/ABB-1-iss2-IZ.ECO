@@ -1,0 +1,9 @@
+; P-CAD 2002 PCB Version 17.01.22 [H:\ABS1\ABB1\ABB-1-iss2-IZ.pcb]--Mon Jan 19 13:56:41 2009
+CompAdd "CAP100PRND" "C24" " "
+CompDelete "C24"
+CompAttrAdd "C9" "Value" "47/25" "" "string" ""
+CompAttrAdd "C10" "Value" "47/25" "" "string" ""
+; P-CAD 2002 PCB Version 17.01.22 [H:\ABS1\ABB1\ABB-1-iss2-IZ.pcb]--Mon Jan 19 14:13:57 2009
+CompAdd "H1X3" "H1" "{Value}"
+CompReplace "HDST" "JP3" "H1X3"
+CompDelete "H1"

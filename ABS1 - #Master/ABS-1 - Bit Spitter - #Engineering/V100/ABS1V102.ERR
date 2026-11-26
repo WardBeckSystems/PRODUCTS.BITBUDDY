@@ -1,0 +1,7 @@
+Warning[215] H:\ABS1\V100\ABS1V102.ASM 6 : Processor superceded by command line.  Verify processor symbol.
+Message[301] C:\PROGRA~1\MPLAB\P16C73A.INC 37 : MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+Message[305] H:\ABS1\V100\ABS1V102.ASM 201 : Using default destination of 1 (file).
+Message[305] H:\ABS1\V100\ABS1V102.ASM 403 : Using default destination of 1 (file).
+Message[305] H:\ABS1\V100\ABS1V102.ASM 407 : Using default destination of 1 (file).
+Message[305] H:\ABS1\V100\ABS1V102.ASM 434 : Using default destination of 1 (file).
+Message[305] H:\ABS1\V100\ABS1V102.ASM 438 : Using default destination of 1 (file).

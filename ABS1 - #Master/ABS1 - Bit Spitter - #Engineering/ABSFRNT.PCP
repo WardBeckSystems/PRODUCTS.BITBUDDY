@@ -1,0 +1,18 @@
+;Created by AutoCAD on 12/3/1997 at 10:2
+;From AutoCAD Drawing M:\ABS1\ABSFRNT
+;For the driver: Hewlett-Packard (PCL) LaserJet ADI 4.2 - by Autodesk 
+;For the device: HP LaserJet 
+
+VERSION = 1.0
+UNITS = _I
+ORIGIN = 0.00,0.00
+SIZE = MAX
+ROTATE = 90
+HIDE = _N
+PEN_WIDTH = 0.010000
+SCALE = _F
+PLOT_FILE = M:\ABS1\ABSFRNT
+FILL_ADJUST = _N
+OPTIMIZE_LEVEL = 2
+
+;No ACAD color/layer pen parameters for this device

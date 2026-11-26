@@ -1,0 +1,159 @@
+P-CAD Bill of Materials                                 ABB-1-iss2.sch
+
+======================================================================
+
+Count  ComponentName   Value           RefDes          PatternName     Description    
+------ --------------- --------------- --------------- --------------- ---------------
+
+     1 CAP200          0.047           C15             CAP200                         
+    18 C100            0.1             C20             C100                           
+                                       C21                                            
+                                       C22                                            
+                                       C23                                            
+                                       C25                                            
+                                       C26                                            
+                                       C27                                            
+                                       C28                                            
+                                       C29                                            
+                                       C30                                            
+                                       C31                                            
+                                       C32                                            
+                                       C33                                            
+                                       C34                                            
+                                       C35                                            
+                                       C36                                            
+                                       C43                                            
+                                       C44                                            
+     4 CAP100P         1/35            C1              CAP100P                        
+                                       C2                                             
+                                       C13                                            
+                                       C14                                            
+     4 R400            1K              R15             R400                           
+                                       R16                                            
+                                       R30                                            
+                                       R32                                            
+     2 SIP10RP         1K              RP1             SIP10                          
+                                       RP2                                            
+     2 R400            1K2             R19             R400                           
+                                       R20                                            
+     3 R400            1K5             R25             R400                           
+                                       R28                                            
+                                       R29                                            
+     4 D400            1N4148          D6              D400                           
+                                       D7                                             
+                                       D8                                             
+                                       D9                                             
+     2 PNP             2N3906          Q1              TO92                           
+                                       Q2                                             
+     1 R400            4K7             R22             R400                           
+     4 R400            5K1             R7              R400                           
+                                       R8                                             
+                                       R9                                             
+                                       R10                                            
+     1 XTAL2           6M144           X1              XTAL2                          
+     2 CAP100P         10/25           C5              CAP100P                        
+                                       C6                                             
+     1 CAP100P         10/35           C7              CAP100P                        
+     1 R400            10M             R21             R400                           
+     4 TRIM1           20K             AL              TRIM1                          
+                                       AR                                             
+                                       DL                                             
+                                       DR                                             
+    10 R400            20K             R3              R400                           
+                                       R4                                             
+                                       R5                                             
+                                       R6                                             
+                                       R11                                            
+                                       R12                                            
+                                       R17                                            
+                                       R18                                            
+                                       R23                                            
+                                       R26                                            
+     1 R400            22M             R27             R400                           
+     6 CAP200          22p             C3              CAP200                         
+                                       C4                                             
+                                       C11                                            
+                                       C12                                            
+                                       C16                                            
+                                       C17                                            
+     2 CAP100PRND      47/25           C9              CAP100PRND                     
+                                       C10                                            
+     1 R400            51K1            R24             R400                           
+     1 74HC126         74HC00          U5              DIP14                          
+     1 74HC4053        74HC4053        U12             DIP16                          
+     3 R400            100K            R13             R400                           
+                                       R14                                            
+                                       R31                                            
+     1 R400            121R            R2              R400                           
+     1 PAN256          712A            PWRIN           PAN256                         
+     1 CS4330          CS4330          U10             CS4330S08                      
+     1 CS8412SM        CS8412SM        U6              S028                           
+     1 RELAYG5V        G5V-1-DCS       REL2            RELAYG5V                       
+    23 LED100          GRN             L1_2            LED100                         
+                                       L1_3                                           
+                                       L1_4                                           
+                                       L1_5                                           
+                                       L1_6                                           
+                                       L1_7                                           
+                                       L1_8                                           
+                                       L1_9                                           
+                                       L1_10                                          
+                                       L1_11                                          
+                                       L1_12                                          
+                                       L2_2                                           
+                                       L2_3                                           
+                                       L2_4                                           
+                                       L2_5                                           
+                                       L2_6                                           
+                                       L2_7                                           
+                                       L2_8                                           
+                                       L2_9                                           
+                                       L2_10                                          
+                                       L2_11                                          
+                                       L2_12                                          
+                                       LB                                             
+     2 H2X8            H2X8            P2              H2X8                           
+                                       P4                                             
+     2 JACK1           JACK1           LEFT            TRS                            
+                                       RIGHT                                          
+     2 NE5532N         LF353           U4              DIP8                           
+                                       U11                                            
+     2 LM3916          LM3915          U8              DIP18                          
+                                       U9                                             
+     1 78XXUP          LM7805          REG1            REG2                           
+     1 MAX1044-DIP8    MAX1044         U2              DIP8                           
+     2 NE5532N         NE5532N         U1              DIP8                           
+                                       U3                                             
+     1 AESSCH          PE65612         T1              AESTRF                         
+     1 PIC16C63A       PIC16C63A       U7              DIP28S                         
+     2 LED100          RED             L1_1            LED100                         
+                                       L2_1                                           
+     2 R400            SOT             R41             R400                           
+                                       R42                                            
+     1 TOCOS           TOCOS           RV1             TOCOS                          
+     1 XLR3F           XLR3F           AESIN           XLR3F                          
+     2 LED100          {Value}         AUDIO           LED100                         
+                                       CON                                            
+    10 D400            {Value}         D1              D400                           
+                                       D2                                             
+                                       D3                                             
+                                       D4                                             
+                                       D5                                             
+                                       D10                                            
+                                       D11                                            
+                                       D12                                            
+                                       D13                                            
+                                       D14                                            
+     1 LED100          {Value}         ERR             LED100                         
+     1 H1X3            {Value}         HDST            H1X3                           
+     5 LED100          {Value}         L32             LED100                         
+                                       L44                                            
+                                       L48                                            
+                                       OUT                                            
+                                       PRE                                            
+     1 RELAYLDPDT      {Value}         REL1            RELAYLDPDT                     
+     1 SW1             {Value}         SW2             SW1                            
+     1 PAN200                          BAT             PAN200                         
+     2 PAN256                          J1              PAN256                         
+                                       J4                                             
+     1 H1X2                            P6              H1X2                           

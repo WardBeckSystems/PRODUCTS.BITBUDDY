@@ -1,0 +1,1114 @@
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001         ERRORLEVEL -302
+                      00002 ;      ABB-1 AUDIO BIT BUDDY
+                      00003 
+                      00004         ;LIST   P=16C73A
+                      00005         #INCLUDE "P16f73.INC"
+                      00001         LIST
+                      00002 ; P16F73.INC  Standard Header File, Version 1.00    Microchip Technology, Inc.
+                      00320         LIST
+                      00006 ;       version1.01 - update reports 44056 as 44100
+                      00007 ;       version1.02 - update PICf73
+                      00008 
+                      00009 
+                      00010 ;       MOVLW 100
+                      00011 ;************ CPU CONTROL MACROS **********
+                      00012 
+                      00013 BANK0   MACRO
+                      00014         BCF STATUS,5
+                      00015         BCF STATUS,6
+                      00016         ENDM
+                      00017 
+                      00018 BANK1   MACRO
+                      00019         BSF STATUS,5
+                      00020         BCF STATUS,6
+                      00021         ENDM
+                      00022 
+  0000004F            00023 BINIT   EQU 0X4F
+                      00024 ;************ PROGRAM CONSTANTS*************
+                      00025 
+                      00026 
+  00000002            00027 Z       EQU 2           ;ZER0 FLAG IN STATUS REG
+                      00028 
+  00000005            00029 SEL0    EQU 5
+  00000003            00030 SEL1    EQU 3
+  00000002            00031 SEL2    EQU 2
+  00000007            00032 SEL3    EQU 7
+  00000006            00033 SEL4    EQU 6
+  00000004            00034 SEL5    EQU 4
+                      00035 
+                      00036 
+                      00037 
+                      00038 
+                      00039 ;*************  BANK0  RAM *****************
+0020                  00040         ORG 20H         ;BANK0 MEMORY 
+                      00041 
+                      00042 
+                      00043 ;
+                      00044 
+0020                  00045 MUX     RES 1   ;HOLDS MUX STSATUS
+0021                  00046 STATERR RES 1   ;
+0022                  00047 ERR     RES 1
+                      00048 
+0023                  00049 FREQ    RES 1
+0024                  00050 STAT    RES 1
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00051 ;       TEMP RAM REGISTERS
+0025                  00052 TEMP    RES 1
+0026                  00053 TEMP2   RES 1
+                      00054 
+                      00055 
+                      00056 
+0027                  00057 DELAY1  RES 1           ;TEMP REG FOR DELAY ROUTINES
+0028                  00058 DELAY2  RES 1           ;TEMP REG FOR DELAY ROUTINES
+                      00059 
+                      00060 
+                      00061 
+                      00062 ;********************  BANK 1 FILE REISTERS*****************
+                      00063 
+                      00064 
+                      00065 ;    160 THROUGH 256 ARE GENERAL PURPOSE REGISTERS
+                      00066 
+                      00067 
+                      00068 
+                      00069 
+                      00070 ;***************  RESET  ****************************
+0000                  00071         ORG 0
+0000   201B           00072 RESET   CALL INIT
+0001   286C           00073         GOTO MAIN
+                      00074 
+                      00075 ;*************  INTERRUPTS  *************************
+                      00076 
+0004                  00077         ORG 4H
+0004   0009           00078         RETFIE
+                      00079 ;******  TABLE LOOKUP ****************************
+                      00080 ;ERROR
+Message[305]: Using default destination of 1 (file).
+0005   0782           00081 TABLE1  ADDWF PCL
+0006   3440           00082         RETLW B'01000000'
+0007   3480           00083         RETLW B'10000000'
+0008   3410           00084         RETLW B'00010000'
+0009   3420           00085         RETLW B'00100000'       ;
+000A   3402           00086         RETLW B'00000010'
+000B   3408           00087         RETLW B'00001000'
+000C   3401           00088         RETLW B'00000001'
+000D   3404           00089         RETLW B'00000100'
+000E   0000           00090         NOP
+000F   0000           00091         NOP
+                      00092 ;FREQ
+Message[305]: Using default destination of 1 (file).
+0010   0782           00093 TABLE2  ADDWF PCL
+0011   3420           00094         RETLW B'00100000'
+0012   3440           00095         RETLW B'01000000'
+0013   3480           00096         RETLW B'10000000'
+0014   3410           00097         RETLW B'00010000'       ;
+0015   3440           00098         RETLW B'01000000'
+0016   3480           00099         RETLW B'10000000'
+0017   3480           00100         RETLW B'10000000'
+0018   3410           00101         RETLW B'00010000'
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0019   0000           00102         NOP
+001A   0000           00103         NOP
+                      00104 ;************** INIT  ******************************
+                      00105 
+001B                  00106 INIT
+001B   30FF           00107         MOVLW 0XFF
+001C   00A8           00108         MOVWF DELAY2
+001D   21E0           00109         CALL DELAY      
+                      00110 
+001E   30FF           00111         MOVLW   0XFF
+001F   0086           00112         MOVWF PORTB
+0020   0187           00113         CLRF PORTC
+0021   1707           00114         BSF PORTC,6
+0022   1607           00115         BSF PORTC,4
+                      00116         BANK1
+0023   1683               M         BSF STATUS,5
+0024   1303               M         BCF STATUS,6
+0025   0186           00117         CLRF TRISB      ;PORTB IS OUTPUT
+0026   1406           00118         BSF TRISB,0     ;PORTB 0 IS AN INPUT
+0027   1486           00119         BSF TRISB,1     ;PORTB 1 IS AN INPUT
+0028   1381           00120         BCF OPTION_REG,7        ;ENABLE PORT B WEAK PULL-UPS
+                      00121         
+0029   0187           00122         CLRF TRISC
+002A   1587           00123         BSF TRISC,3     ;CBL INPUT
+                      00124         
+                      00125 
+                      00126 
+                      00127         ;BCF TRISA,2    ;DATAA PIN IS OUTPUT
+002B   151F           00128         BSF ADCON1,PCFG2        ;porta is digital i/o
+002C   149F           00129         BSF ADCON1,PCFG1
+                      00130 
+                      00131         BANK0
+002D   1283               M         BCF STATUS,5
+002E   1303               M         BCF STATUS,6
+                      00132 
+                      00133 
+002F   30FF           00134         MOVLW   0XFF
+0030   0086           00135         MOVWF PORTB
+0031   0187           00136         CLRF PORTC
+0032   1707           00137         BSF PORTC,6
+0033   1607           00138         BSF PORTC,4
+                      00139 
+                      00140 ;-----------TEST LEDS ON POWER UP-------------------
+0034                  00141 TEST    
+0034   1686           00142         BSF PORTB,SEL0
+0035   1586           00143         BSF PORTB,SEL1
+0036   1506           00144         BSF PORTB,SEL2
+0037   1786           00145         BSF PORTB,SEL3
+0038   1307           00146         BCF PORTC,SEL4
+0039   1207           00147         BCF PORTC,SEL5
+                      00148 
+                      00149 ;48
+003A   1386           00150         BCF PORTB,SEL3
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+003B   1707           00151         BSF PORTC,SEL4  
+003C   2068           00152         CALL DELVIS
+                      00153 ;44
+003D   1307           00154         BCF PORTC,SEL4
+003E   1607           00155         BSF PORTC,SEL5
+003F   2068           00156         CALL DELVIS     
+                      00157 
+                      00158 ;32
+0040   1707           00159         BSF PORTC,SEL4
+0041   1207           00160         BCF PORTC,SEL5
+0042   1106           00161         BCF PORTB,SEL2
+0043   1786           00162         BSF PORTB,SEL3
+0044   2068           00163         CALL DELVIS
+                      00164 
+                      00165 ;OUT
+0045   1307           00166         BCF PORTC,SEL4
+0046   1607           00167         BSF PORTC,SEL5
+0047   2068           00168         CALL DELVIS
+                      00169 
+                      00170 ;CON
+0048   1207           00171         BCF PORTC,SEL5
+0049   1506           00172         BSF PORTB,SEL2
+004A   1707           00173         BSF PORTC,SEL4
+004B   1186           00174         BCF PORTB,SEL1
+004C   2068           00175         CALL DELVIS
+                      00176 ;PRE
+004D   1307           00177         BCF PORTC,SEL4
+004E   1607           00178         BSF PORTC,SEL5
+                      00179 
+004F   2068           00180         CALL DELVIS
+                      00181 ;AUDIO
+0050   1207           00182         BCF PORTC,SEL5
+0051   1586           00183         BSF PORTB,SEL1
+0052   1707           00184         BSF PORTC,SEL4
+0053   1286           00185         BCF PORTB,SEL0
+0054   2068           00186         CALL DELVIS
+                      00187 ;ERR
+0055   1307           00188         BCF PORTC,SEL4
+0056   1607           00189         BSF PORTC,SEL5
+0057   2068           00190         CALL DELVIS
+0058   1686           00191         BSF PORTB,SEL0
+0059   1607           00192         BSF PORTC,SEL5
+                      00193         
+                      00194 
+                      00195 ;-----------SETUP TIMER2 -------
+                      00196 
+                      00197 ;T2CON
+                      00198         BANK1
+005A   1683               M         BSF STATUS,5
+005B   1303               M         BCF STATUS,6
+005C   30FF           00199         MOVLW 0XFF
+                      00200 
+005D   0092           00201         MOVWF PR2       ;PERIOD REGISTER
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00202         
+005E   148C           00203         BSF PIE1,1      ;ENABLE TIMER2 INTERUPT
+                      00204         BANK0
+005F   1283               M         BCF STATUS,5
+0060   1303               M         BCF STATUS,6
+                      00205 
+0061   0192           00206         CLRF T2CON      ; BOTH PRESCALES 0, TIMER2 OFF
+0062   1492           00207         BSF T2CON,1     ;PRESCALE=16
+0063   1712           00208         BSF T2CON,6
+0064   1692           00209         BSF T2CON,5
+0065   1512           00210         BSF T2CON,2     ;TIMER2 ON
+                      00211 
+0066   0008           00212         RETURN
+                      00213         
+0067   0008           00214         RETURN
+                      00215 
+0068                  00216 DELVIS  
+                      00217 
+0068   302F           00218         MOVLW 0X2F
+0069   00A8           00219         MOVWF DELAY2
+006A   21E0           00220         CALL DELAY
+006B   0008           00221         return
+                      00222 
+                      00223         
+                      00224 
+                      00225 ;**************  MAIN  ******************************
+                      00226 
+                      00227 ;main routine tests power switch position for analog or digital
+                      00228 ; and sets input relay accordingly, then goes to analog or digital routine
+                      00229 
+006C   0064           00230 MAIN    CLRWDT
+006D   1C86           00231         BTFSS PORTB,1   ;MUST BE ANALOG IF SET
+006E   287A           00232         GOTO DIG        ;MUST BE DIGITAL
+006F   1C86           00233         BTFSS PORTB,1   ; TEST SEVERAL TIMES FOR BEBOUNCE
+0070   287A           00234         GOTO DIG        
+0071   1C86           00235         BTFSS PORTB,1   
+0072   287A           00236         GOTO DIG
+0073   1C86           00237         BTFSS PORTB,1   
+0074   287A           00238         GOTO DIG
+0075   1C86           00239         BTFSS PORTB,1   
+0076   287A           00240         GOTO DIG        
+0077   1C86           00241         BTFSS PORTB,1   
+0078   287A           00242         GOTO DIG
+0079   288A           00243         GOTO SETA       ;MUST BE ANALOG - SET  RELAY
+                      00244         
+007A   1886           00245 DIG     BTFSC PORTB,1   ;MUST BE DIGITAL IF CLEAR
+007B   286C           00246         GOTO MAIN       ;MUST BE ANALOG
+007C   1886           00247         BTFSC PORTB,1   ; TEST SEVERAL TIMES FOR BEBOUNCE
+007D   286C           00248         GOTO MAIN       
+007E   1886           00249         BTFSC PORTB,1   
+007F   286C           00250         GOTO MAIN
+0080   1886           00251         BTFSC PORTB,1   
+0081   286C           00252         GOTO MAIN
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0082   1886           00253         BTFSC PORTB,1   
+0083   286C           00254         GOTO MAIN       
+0084   1886           00255         BTFSC PORTB,1   
+0085   286C           00256         GOTO MAIN
+0086   2894           00257         GOTO SETD       ;MUST BE DIGITAL - SET  RELAY
+0087   0000           00258         NOP
+0088   0000           00259         NOP
+0089   286C           00260         GOTO MAIN
+                      00261   
+                      00262 ;----- SET RELAY FOR ANALOG
+008A   1206           00263 SETA    BCF PORTB,4     ;ENERGIZE COIL
+008B   1307           00264         BCF PORTC,SEL4  ;TURN OFF STATUS LEDS
+008C   1207           00265         BCF PORTC,SEL5
+008D   1007           00266         BCF PORTC,0     ;TURN OFF FCK
+008E   1087           00267         BCF PORTC,1
+008F   3015           00268         MOVLW 15
+0090   00A8           00269         MOVWF DELAY2
+0091   21E0           00270         CALL DELAY
+0092   1606           00271         BSF PORTB,4     ;DE-ENERGIZE COIL
+0093   28BB           00272         GOTO ANALOG 
+                      00273                 
+                      00274 ;----- SET RELAY FOR DIGITAL
+0094   1306           00275 SETD    BCF PORTB,6     ;ENERGIZE COIL
+0095   1307           00276         BCF PORTC,SEL4  ;TURN OFF STATUS LEDS
+0096   1207           00277         BCF PORTC,SEL5
+0097   3015           00278         MOVLW 15
+0098   00A8           00279         MOVWF DELAY2
+0099   21E0           00280         CALL DELAY
+009A   1706           00281         BSF PORTB,6     ;DE-ENERGIZE COIL
+009B   1407           00282         BSF PORTC,0     ;ENABLE OSCILLATOR
+009C   1487           00283         BSF PORTC,1
+009D   2916           00284         GOTO DIGITAL 
+                      00285 
+009E   0064           00286 INIT2   CLRWDT
+                      00287         BANK1
+009F   1683               M         BSF STATUS,5
+00A0   1303               M         BCF STATUS,6
+00A1   0186           00288         CLRF TRISB      ;PORTB IS OUTPUT
+00A2   1406           00289         BSF TRISB,0     ;PORTB 0 IS AN INPUT
+00A3   1486           00290         BSF TRISB,1     ;PORTB 1 IS AN INPUT
+00A4   1381           00291         BCF OPTION_REG,7        ;ENABLE PORT B WEAK PULL-UPS
+                      00292         
+00A5   0187           00293         CLRF TRISC
+00A6   1587           00294         BSF TRISC,3     ;CBL INPUT
+                      00295         
+                      00296 
+00A7   151F           00297         BSF ADCON1,PCFG2        ;porta is digital i/o
+00A8   149F           00298         BSF ADCON1,PCFG1
+                      00299 
+                      00300         BANK0
+00A9   1283               M         BCF STATUS,5
+00AA   1303               M         BCF STATUS,6
+00AB   0008           00301         RETURN
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00302 ;T2CON
+                      00303         BANK1
+00AC   1683               M         BSF STATUS,5
+00AD   1303               M         BCF STATUS,6
+00AE   30FF           00304         MOVLW 0XFF
+                      00305 
+00AF   0092           00306         MOVWF PR2       ;PERIOD REGISTER
+                      00307         
+00B0   148C           00308         BSF PIE1,1      ;ENABLE TIMER2 INTERUPT
+                      00309         BANK0
+00B1   1283               M         BCF STATUS,5
+00B2   1303               M         BCF STATUS,6
+                      00310 
+00B3   0192           00311         CLRF T2CON      ; BOTH PRESCALES 0, TIMER2 OFF
+00B4   1492           00312         BSF T2CON,1     ;PRESCALE=16
+00B5   1712           00313         BSF T2CON,6
+00B6   1692           00314         BSF T2CON,5
+00B7   1612           00315         BSF T2CON,4
+00B8   1612           00316         BSF T2CON,4
+00B9   1512           00317         BSF T2CON,2     ;TIMER2 ON
+                      00318 
+                      00319 
+00BA   0008           00320         RETURN
+                      00321 
+                      00322 
+                      00323 ;************************ANALOG MODE **********************
+                      00324 
+00BB   0064           00325 ANALOG  CLRWDT
+00BC   209E           00326         CALL INIT2
+00BD   1C86           00327         BTFSS PORTB,1   ;MUST BE ANALOG IF SET
+00BE   2800           00328         GOTO RESET      ;MUST BE DIGITAL
+00BF   1C86           00329         BTFSS PORTB,1   ; TEST SEVERAL TIMES FOR BEBOUNCE
+00C0   2800           00330         GOTO RESET      
+00C1   1C86           00331         BTFSS PORTB,1   
+00C2   2800           00332         GOTO RESET
+00C3   1C86           00333         BTFSS PORTB,1   
+00C4   2800           00334         GOTO RESET
+00C5   1C86           00335         BTFSS PORTB,1   
+00C6   2800           00336         GOTO RESET
+                      00337 ;       BCF PORTC,SEL4  ;MAKE SURE STAT DISPLAY IS OFF
+                      00338 ;       BCF PORTC,SEL5
+                      00339 
+                      00340 ;MUX LEFT AND RIGHT METER, TOGGLE MUX,0 TO KEEP TRACK!
+                      00341 
+00C7   188C           00342         BTFSC PIR1,1    ;TEST TIMER 2 INT FLAG
+00C8   28CA           00343         GOTO MUXUP
+00C9   28BB           00344         GOTO ANALOG
+                      00345 
+00CA   108C           00346 MUXUP   BCF  PIR1,1     ;CLEAR TIMER INT FLAG
+                      00347 
+                      00348 ;       MOVLW 0XFF
+                      00349 ;       MOVWF PR2       ;PERIOD REGISTER
+                      00350         BANK1
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00CB   1683               M         BSF STATUS,5
+00CC   1303               M         BCF STATUS,6
+00CD   30DF           00351         MOVLW 0XDF
+                      00352 
+00CE   0092           00353         MOVWF PR2       ;PERIOD REGISTER
+                      00354         
+00CF   148C           00355         BSF PIE1,1      ;ENABLE TIMER2 INTERUPT
+                      00356 
+                      00357         BANK0
+00D0   1283               M         BCF STATUS,5
+00D1   1303               M         BCF STATUS,6
+00D2   0192           00358         CLRF T2CON      ; BOTH PRESCALES 0, TIMER2 OFF
+                      00359 
+00D3   1492           00360         BSF T2CON,1     ;PRESCALE=16
+00D4   1312           00361         BCF T2CON,6
+00D5   1692           00362         BSF T2CON,5
+00D6   1212           00363         BCF T2CON,4
+00D7   1192           00364         BCF T2CON,3
+00D8   1512           00365         BSF T2CON,2     ;TIMER2 ON
+                      00366 
+00D9   1820           00367         BTFSC MUX,0
+00DA   28F5           00368         GOTO MUX1
+                      00369                                 
+00DB   1307           00370         BCF PORTC,SEL4  ;LEFT 4053
+00DC   1287           00371         BCF PORTC,5
+00DD   0000           00372         NOP
+00DE   0000           00373         NOP
+00DF   0000           00374         NOP
+00E0   0000           00375         NOP
+00E1   0000           00376         NOP
+00E2   0000           00377         NOP
+00E3   0000           00378         NOP
+00E4   0000           00379         NOP
+00E5   0000           00380         NOP
+00E6   0000           00381         NOP
+00E7   0000           00382         NOP
+00E8   0000           00383         NOP
+00E9   0000           00384         NOP
+00EA   0000           00385         NOP
+00EB   1607           00386         BSF PORTC,SEL5  ;TURN ANALOG SWITCH ON
+00EC   1286           00387         BCF PORTB,SEL0
+00ED   0000           00388         NOP
+00EE   0000           00389         NOP
+00EF   0000           00390         NOP
+00F0   0000           00391         NOP
+00F1   0000           00392         NOP
+00F2   1787           00393         BSF PORTC,7     ;LEFT BAR
+00F3   1420           00394         BSF MUX,0
+00F4   28BB           00395         GOTO ANALOG
+00F5   1020           00396 MUX1    BCF MUX,0
+00F6   1686           00397         BSF PORTB,SEL0
+00F7   1207           00398         BCF PORTC,SEL5  ;TURN OFF SWITCH
+00F8   1387           00399         BCF PORTC,7     ;TURN OFF BAR
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00F9   0000           00400         NOP
+00FA   0000           00401         NOP
+00FB   0000           00402         NOP
+00FC   0000           00403         NOP
+00FD   0000           00404         NOP
+00FE   0000           00405         NOP
+00FF   0000           00406         NOP
+0100   0000           00407         NOP
+0101   0000           00408         NOP
+0102   0000           00409         NOP
+0103   0000           00410         NOP
+0104   0000           00411         NOP
+0105   0000           00412         NOP
+0106   0000           00413         NOP
+0107   0000           00414         NOP
+0108   0000           00415         NOP
+0109   0000           00416         NOP
+010A   0000           00417         NOP
+010B   0000           00418         NOP
+010C   0000           00419         NOP
+010D   0000           00420         NOP
+010E   1707           00421         BSF PORTC,SEL4  ;RIGHT 4053
+010F   0000           00422         NOP
+0110   0000           00423         NOP
+0111   0000           00424         NOP
+0112   0000           00425         NOP
+0113   0000           00426         NOP
+                      00427 
+0114   1687           00428         BSF PORTC,5     ;RIGHT BAR
+0115   28BB           00429         GOTO ANALOG
+                      00430 
+                      00431 
+                      00432 ;************************DIGITAL MODE **********************
+                      00433 
+0116                  00434 DIGITAL
+0116   1886           00435         BTFSC PORTB,1   ;MUST BE DIGITAL IF CLEAR
+0117   2800           00436         GOTO RESET      ;MUST BE ANALOG
+0118   1886           00437         BTFSC PORTB,1   ; TEST SEVERAL TIMES FOR BEBOUNCE
+0119   2800           00438         GOTO RESET      
+011A   1886           00439         BTFSC PORTB,1   
+011B   2800           00440         GOTO RESET
+011C   1886           00441         BTFSC PORTB,1   
+011D   2800           00442         GOTO RESET
+011E   1886           00443         BTFSC PORTB,1   
+011F   2800           00444         GOTO RESET
+                      00445 
+                      00446 ;WAIT FOR CBL TRANSITION
+                      00447         
+                      00448 ;       BTFSS PORTC,3
+                      00449 ;       GOTO CBL1
+0120   1D87           00450 CBL0    BTFSS PORTC,3   ;WAIT FOR CBL=1
+0121   2920           00451         GOTO    CBL0 
+                      00452 ;       GOTO CBLOK
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00453 ;CBL1   BTFSC PORTC,3   ;WAIT FOR CBL=0
+                      00454 ;       GOTO CBL1
+                      00455 
+                      00456 ;READ ERROR FLAGS CHECK FOR LOCK
+                      00457 
+0122   01A2           00458 CBLOK   CLRF ERR
+0123   1107           00459         BCF PORTC,2     ;SEL LINE LOW
+0124   1A85           00460         BTFSC PORTA,5
+0125   1422           00461         BSF ERR,0
+0126   1A05           00462         BTFSC PORTA,4
+0127   14A2           00463         BSF ERR,1
+0128   1985           00464         BTFSC PORTA,3
+0129   1522           00465         BSF ERR,2
+012A   0822           00466         MOVF ERR,W
+012B   2005           00467         CALL TABLE1     ;
+012C   00A2           00468         MOVWF ERR
+                      00469 
+                      00470 ;READ FREQUENCY
+012D   01A3           00471         CLRF FREQ
+012E   1905           00472         BTFSC PORTA,2
+012F   1423           00473         BSF FREQ,0
+0130   1805           00474         BTFSC PORTA,0
+0131   14A3           00475         BSF FREQ,1
+0132   1885           00476         BTFSC PORTA,1
+0133   1523           00477         BSF FREQ,2
+                      00478 
+                      00479 ;READ CHANNEL STATUS
+0134   01A5           00480         CLRF TEMP
+0135   01A4           00481         CLRF STAT
+0136   1507           00482         BSF PORTC,2     ;SEL LINE SHOULD BE HIGH
+0137   1007           00483         BCF PORTC,0     ;SELECT SUBFRAME 0 CS12\FCK=0
+0138   0805           00484         MOVF PORTA,W
+0139   00A5           00485         MOVWF TEMP
+013A   1087           00486         BCF PORTC,1     ;SELECT SUBFRAME 1 CS12\FCK=1
+013B   0805           00487         MOVF PORTA,W
+013C   00A4           00488         MOVWF STAT
+013D   1407           00489         BSF PORTC,0     ;TURN OSC BACK ON
+013E   1487           00490         BSF PORTC,1
+013F   1107           00491         BCF PORTC,2     ;BRING SEL LOW
+                      00492 
+                      00493 ;'OR' SUB FRAME STAT
+                      00494 
+0140   1825           00495         BTFSC TEMP,0
+0141   1424           00496         BSF STAT,0
+0142   18A5           00497         BTFSC TEMP,1
+0143   14A4           00498         BSF STAT,1
+0144   1925           00499         BTFSC TEMP,2
+0145   1524           00500         BSF STAT,2
+0146   19A5           00501         BTFSC TEMP,3
+0147   15A4           00502         BSF STAT,3
+0148   1A25           00503         BTFSC TEMP,4
+0149   1624           00504         BSF STAT,4
+014A   1AA5           00505         BTFSC TEMP,5
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+014B   16A4           00506         BSF STAT,5
+                      00507         
+014C   0823           00508         MOVF FREQ,W
+014D   2010           00509         CALL TABLE2     ;
+014E   00A3           00510         MOVWF FREQ
+                      00511         
+                      00512 ;TEST FOR EMPHASIS
+014F   1D24           00513         BTFSS STAT,2
+0150   15A3           00514         BSF FREQ,3
+                      00515 ;TEST FOR AUDIO
+0151   1A24           00516         BTFSC STAT,4
+0152   1423           00517         BSF FREQ,0
+                      00518 ;TEST FOR PRO\CONSUMER
+0153   1AA4           00519         BTFSC STAT,5
+0154   14A3           00520         BSF FREQ,1
+                      00521 ;TEST FOR RCV\ERROR
+0155   1CA4           00522         BTFSS STAT,1
+0156   1523           00523         BSF FREQ,2
+0157   18A3           00524         BTFSC FREQ,1
+0158   1123           00525         BCF FREQ,2
+                      00526 
+                      00527 ; IS IT IN STATUS OR ERROR MODE ?
+                      00528 
+0159   1806           00529 STST    BTFSC PORTB,0   ;MUST BE STATUS IF CLEAR
+015A   2964           00530         GOTO ERRTST     ;MUST BE ERROR
+015B   1806           00531         BTFSC PORTB,0   ; TEST SEVERAL TIMES FOR BEBOUNCE
+015C   2964           00532         GOTO ERRTST     
+015D   1806           00533         BTFSC PORTB,0   
+015E   2964           00534         GOTO ERRTST
+015F   1806           00535         BTFSC PORTB,0   
+0160   2964           00536         GOTO ERRTST
+0161   1806           00537         BTFSC PORTB,0   
+0162   2964           00538         GOTO ERRTST
+0163   296F           00539         GOTO READSTAT
+                      00540 
+0164   1C06           00541 ERRTST  BTFSS PORTB,0   ;MUST BE ERROR IF SET
+0165   2959           00542         GOTO STST       ;MUST BE STAT
+0166   1C06           00543         BTFSS PORTB,0   ;TEST SEVERAL TIMES FOR BEBOUNCE
+0167   2959           00544         GOTO STST       
+0168   1C06           00545         BTFSS PORTB,0   
+0169   2959           00546         GOTO STST
+016A   1C06           00547         BTFSS PORTB,0   
+016B   2959           00548         GOTO STST
+016C   1C06           00549         BTFSS PORTB,0   
+016D   2959           00550         GOTO STST
+016E   297A           00551         GOTO READERR
+                      00552 
+                      00553 ;--READ STATUS BITS ----
+016F                  00554 READSTAT
+016F   0064           00555         CLRWDT          
+0170   1987           00556         BTFSC PORTC,3
+0171   296F           00557         GOTO READSTAT
+0172   209E           00558         CALL INIT2
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0173   0823           00559         MOVF FREQ,W
+0174   00A1           00560         MOVWF STATERR
+0175   1922           00561         BTFSC ERR,2
+0176   01A1           00562         CLRF STATERR    ;BLANK DISPLAY IF NO LOCK
+0177   1F22           00563         BTFSS ERR,6
+0178   1521           00564         BSF STATERR,2   ;INDICATE ERROR IF ANY ERROR ACTIVE
+                      00565 
+0179   2980           00566         GOTO DIGMUX
+                      00567 
+                      00568 ;--READ ERROR BITS -----
+017A   0064           00569 READERR CLRWDT
+017B   1987           00570         BTFSC PORTC,3
+017C   297A           00571         GOTO READERR
+017D   209E           00572         CALL INIT2
+017E   0822           00573         MOVF ERR,W
+017F   00A1           00574         MOVWF STATERR
+                      00575 
+                      00576 
+                      00577 ;----------------------------------------------
+                      00578 ;MUX LEFT AND RIGHT METER, TOGGLE MUX,0 TO KEEP TRACK!
+                      00579 ;MUX STATUS LEDS
+0180                  00580 DIGMUX  
+                      00581 
+0180   1820           00582         BTFSC MUX,0
+0181   29B0           00583         GOTO MUX1D
+0182   1287           00584         BCF PORTC,5
+0183   1307           00585         BCF PORTC,SEL4
+0184   1207           00586         BCF PORTC,SEL5
+0185   1686           00587         BSF PORTB,SEL0
+0186   1586           00588         BSF PORTB,SEL1
+0187   1506           00589         BSF PORTB,SEL2
+0188   1786           00590         BSF PORTB,SEL3
+                      00591 
+0189   19A1           00592         BTFSC STATERR,3
+018A   1186           00593         BCF PORTB,SEL1  ;PRE\PARITY
+018B   1921           00594         BTFSC STATERR,2
+018C   1286           00595         BCF PORTB,SEL0  ;ERROR\NOLOCK
+018D   1AA1           00596         BTFSC STATERR,5
+018E   1106           00597         BCF PORTB,SEL2  ;FREQ
+018F   1BA1           00598         BTFSC STATERR,7
+0190   1386           00599         BCF PORTB,SEL3  ;FREQ
+                      00600         
+                      00601 
+                      00602 
+0191   1307           00603         BCF PORTC,SEL4  ;LEFT 4053
+0192   1287           00604         BCF PORTC,5
+0193   0000           00605         NOP
+0194   0000           00606         NOP
+0195   0000           00607         NOP
+0196   0000           00608         NOP
+0197   0000           00609         NOP
+0198   0000           00610         NOP
+0199   0000           00611         NOP
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+019A   0000           00612         NOP
+019B   0000           00613         NOP
+019C   0000           00614         NOP
+019D   0000           00615         NOP
+019E   0000           00616         NOP
+019F   0000           00617         NOP
+01A0   0000           00618         NOP
+01A1   0000           00619         NOP
+01A2   0000           00620         NOP
+01A3   0000           00621         NOP
+01A4   0000           00622         NOP
+01A5   0000           00623         NOP
+01A6   1607           00624         BSF PORTC,SEL5  ;TURN ANALOG SWITCH ON
+01A7   0000           00625         NOP
+01A8   0000           00626         NOP
+01A9   0000           00627         NOP
+01AA   0000           00628         NOP
+01AB   0000           00629         NOP
+                      00630 ;       BSF PORTC,7     ;LEFT BAR
+                      00631 ;       BSF MUX,0
+                      00632 
+                      00633 ;       BSF PORTC,SEL5                                                                          
+                      00634 ;       BCF PORTC,SEL4  ;LEFT 4053
+01AC   1D22           00635         BTFSS ERR,2
+01AD   1787           00636         BSF PORTC,7     ;LEFT BAR
+01AE   1420           00637         BSF MUX,0
+01AF   2916           00638         GOTO DIGITAL
+                      00639 
+01B0   1020           00640 MUX1D   BCF MUX,0
+01B1   1387           00641         BCF PORTC,7
+                      00642         
+01B2   1307           00643         BCF PORTC,SEL4
+01B3   1207           00644         BCF PORTC,SEL5
+01B4   1686           00645         BSF PORTB,SEL0
+01B5   1586           00646         BSF PORTB,SEL1
+01B6   1506           00647         BSF PORTB,SEL2
+01B7   1786           00648         BSF PORTB,SEL3
+                      00649 
+01B8   18A1           00650         BTFSC STATERR,1
+01B9   1186           00651         BCF PORTB,SEL1  ;
+01BA   1821           00652         BTFSC STATERR,0
+01BB   1286           00653         BCF PORTB,SEL0  ;
+01BC   1A21           00654         BTFSC STATERR,4
+01BD   1106           00655         BCF PORTB,SEL2  ;
+01BE   1B21           00656         BTFSC STATERR,6
+01BF   1386           00657         BCF PORTB,SEL3  ;
+                      00658 
+01C0   1207           00659         BCF PORTC,SEL5  ;TURN OFF SWITCH
+01C1   1387           00660         BCF PORTC,7     ;TURN OFF BAR
+01C2   0000           00661         NOP
+01C3   0000           00662         NOP
+01C4   0000           00663         NOP
+01C5   0000           00664         NOP
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 14
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+01C6   0000           00665         NOP
+01C7   0000           00666         NOP
+01C8   0000           00667         NOP
+01C9   0000           00668         NOP
+01CA   0000           00669         NOP
+01CB   0000           00670         NOP
+01CC   0000           00671         NOP
+01CD   0000           00672         NOP
+01CE   0000           00673         NOP
+01CF   0000           00674         NOP
+01D0   0000           00675         NOP
+01D1   0000           00676         NOP
+01D2   0000           00677         NOP
+01D3   0000           00678         NOP
+01D4   0000           00679         NOP
+01D5   0000           00680         NOP
+01D6   0000           00681         NOP
+01D7   1707           00682         BSF PORTC,SEL4  ;RIGHT 4053
+01D8   0000           00683         NOP
+01D9   0000           00684         NOP
+01DA   0000           00685         NOP
+01DB   0000           00686         NOP
+01DC   0000           00687         NOP
+                      00688 ;       BSF PORTC,5     ;RIGHT BAR
+                      00689 
+                      00690 ;
+01DD   1D22           00691         BTFSS ERR,2
+01DE   1687           00692         BSF PORTC,5     ;RIGHT BAR
+01DF   2916           00693         GOTO DIGITAL
+                      00694 
+                      00695 ;****************  DELAY ROUTINE *****************************
+                      00696 
+                      00697 ; INIT DELAY 2 BEFORE ENTERING
+                      00698 ; DELAY=:: DELAY1(255*1/1.53MHZ*2 * DELAY2)
+                      00699 ; DELAY2 = 15 FOR RELAY PULSE(5mS)
+                      00700 ; DELAY2 = 255 4 TIMES FOR VISIBLE DELAY 
+01E0                  00701 DELAY
+01E0   30FF           00702         MOVLW 0XFF
+01E1   00A7           00703 DEL1    MOVWF DELAY1
+01E2   0064           00704 DEC1    CLRWDT
+01E3   0BA7           00705         DECFSZ DELAY1,F
+01E4   29E2           00706         GOTO DEC1
+01E5   0BA8           00707         DECFSZ DELAY2,F
+01E6   29E1           00708         GOTO DEL1
+01E7   0008           00709         RETURN
+                      00710 
+                      00711 
+                      00712 
+                      00713         END
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 15
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRES                             0000001E
+ANALOG                            000000BB
+BANK0                             
+BANK1                             
+BF                                00000000
+BINIT                             0000004F
+BRGH                              00000002
+C                                 00000000
+CBL0                              00000120
+CBLOK                             00000122
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKE                               00000006
+CKP                               00000004
+CREN                              00000004
+CSRC                              00000007
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+DEC1                              000001E2
+DEL1                              000001E1
+DELAY                             000001E0
+DELAY1                            00000027
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 16
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+DELAY2                            00000028
+DELVIS                            00000068
+DIG                               0000007A
+DIGITAL                           00000116
+DIGMUX                            00000180
+D_A                               00000005
+ERR                               00000022
+ERRTST                            00000164
+F                                 00000001
+FERR                              00000002
+FREQ                              00000023
+FSR                               00000004
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+INDF                              00000000
+INIT                              0000001B
+INIT2                             0000009E
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+MAIN                              0000006C
+MUX                               00000020
+MUX1                              000000F5
+MUX1D                             000001B0
+MUXUP                             000000CA
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+OERR                              00000001
+OPTION_REG                        00000081
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCL                               00000002
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 17
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PCLATH                            0000000A
+PCON                              0000008E
+PEIE                              00000006
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PMADR                             0000010D
+PMADRH                            0000010F
+PMCON1                            0000018C
+PMDATA                            0000010C
+PMDATH                            0000010E
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PR2                               00000092
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+RD                                00000000
+READERR                           0000017A
+READSTAT                          0000016F
+READ_WRITE                        00000002
+RESET                             00000000
+RP0                               00000005
+RP1                               00000006
+RX9                               00000006
+RX9D                              00000000
+R_W                               00000002
+S                                 00000003
+SEL0                              00000005
+SEL1                              00000003
+SEL2                              00000002
+SEL3                              00000007
+SEL4                              00000006
+SEL5                              00000004
+SETA                              0000008A
+SETD                              00000094
+SMP                               00000007
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 18
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+STAT                              00000024
+STATERR                           00000021
+STATUS                            00000003
+STST                              00000159
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TABLE1                            00000005
+TABLE2                            00000010
+TEMP                              00000025
+TEMP2                             00000026
+TEST                              00000034
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISB                             00000086
+TRISC                             00000087
+TRMT                              00000001
+MPASM 02.70 Released         ABB1V102.ASM   7-12-2002  8:13:17         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXREG                             00000019
+TXSTA                             00000098
+UA                                00000001
+W                                 00000000
+WCOL                              00000007
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CP_ALL                           00003FEF
+_CP_OFF                           00003FFF
+_HS_OSC                           00003FFE
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16F73                           00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : XX--XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0180 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+01C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX-------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:   486
+Program Memory Words Free:  3610
+
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     2 reported,    22 suppressed
+
+
