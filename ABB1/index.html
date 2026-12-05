@@ -1,0 +1,289 @@
+<!doctype html><html data-skin="wiki" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ABB1 — Audio Bit Buddy Portable Digital/Analog Audio Monitor</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"><script src="../../../_catalog/drive_lookup.js"></script><style>
+:root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#cfcabc; --link:#1f3f6b; --hl:#efe9d2; }
+* { box-sizing:border-box }
+html { background:var(--desk) }
+body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Courier Prime","Courier New",Courier,monospace }
+.sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
+  padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
+  box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
+  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
+a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
+h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
+h2 { font-size:16px; margin:26px 0 8px; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px }
+h3 { font-size:15px; margin:18px 0 6px }
+table { border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:14px }
+th, td { text-align:left; vertical-align:top; padding:3px 10px 3px 0; border-bottom:1px dotted var(--rule) }
+th { color:var(--faint); font-weight:400; text-decoration:underline }
+code { font:inherit; background:#f1ede0; padding:0 3px }
+blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule); color:var(--faint) }
+.thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin:10px 0 18px }
+.thumbs a { display:block; text-decoration:none; color:var(--ink); font-size:11px; line-height:1.3; word-break:break-word }
+.sheet .offline { display:inline-block; border:1px dashed var(--rule); color:var(--faint); font-size:12px; padding:30px 18px; margin:4px 8px 4px 0 }
+.thumbs .offline { display:grid; place-items:center; height:110px; border:1px dashed var(--rule); color:var(--faint); font-size:12px; text-align:center; padding:6px }
+.thumbs canvas { max-width:100%; max-height:110px; width:auto; height:auto; margin:0 auto; background:#fff; border:1px solid var(--rule); display:block }
+.sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
+.thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+@media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
+.foot { margin-top:36px; text-align:center; color:var(--faint) }
+.sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
+.sheet details p { white-space:normal; font-size:13.5px; max-width:80ch } .sheet details .bp { color:var(--faint); font-size:12.5px }
+.sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
+  vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
+@media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
+</style><link rel="stylesheet" href="../../../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../../../index.html">Index</a><a href="../../../Home.html">Wiki home</a><a href="../../../PAGES/Timeline.html">Timeline</a><a href="../../../search.html">Search</a><a href="../../../status.html">Status</a></div><h1>ABB1 — Audio Bit Buddy Portable Digital/Analog Audio Monitor</h1>
+<p><strong>▶ <a href="../../../siumulation.html?plugin=abb1">Open the ABB1 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>product</td>
+</tr>
+<tr>
+<td>Series</td>
+<td><a href="../../../PAGES/Series-BUDDIES.html">BUDDIES</a></td>
+</tr>
+<tr>
+<td>Try it</td>
+<td><a href="../../../siumulation.html?plugin=abb1">full simulation: ABB1</a> · <a href="../../../kicad.html?m=ABB1">KiCad symbol generator</a> · <a href="../../../_packages/ABB1.zip">download package (zip)</a></td>
+</tr>
+<tr>
+<td>Earliest dated evidence</td>
+<td><a href="../../../PAGES/Year-2015.html">2015|48</a> — month &amp; year</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>"Jan.01 2015" in PUBLIC/Manuals + tech DOCUMENTS/Buddies/ABB1 Manual(1).docx</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>All years found</td>
+<td><a href="../../../PAGES/Year-2015.html">2015|48</a></td>
+</tr>
+<tr>
+<td>Folder</td>
+<td><a href="index.html">Products/BUDDIES/ABB1</a></td>
+</tr>
+</tbody>
+</table><h2>Pictures</h2><div class="thumbs"><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Information%20Sheet.jpg"><img loading="lazy" src="../../../Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Information%20Sheet.jpg" alt="" data-f="Products/BUDDIES/ABB1/2015 - ABB1 - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">2015 - ABB1 - Information Sheet.jpg</a></div>
+<h2>Front panel</h2>
+<p><svg class="wbs-panel solo" data-m="ABB1" data-n="Audio Bit Buddy Portable Digital/Analog Audio Monitor" data-cat="BUDDIES" role="img" aria-label="ABB1 front panel"></svg></p>
+<p><a id="software"></a></p>
+<h2>Software</h2>
+<p><em>What runs on the ABB1: every programmable part and the version Ward-Beck released for it, from the <a href="../../../PAGES/Software.html">engineering software listings</a> (the FULL HISTORY workbook, kept to 2018|51).</em></p>
+<table>
+<thead>
+<tr>
+<th>Part / board</th>
+<th>What</th>
+<th>Chip</th>
+<th>Clock</th>
+<th>Current version</th>
+<th>Date</th>
+<th>Sheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABB1 (CS8412)</td>
+<td>Microcontroller</td>
+<td>PIC16F73</td>
+<td>HS</td>
+<td><strong>ABB1V102</strong></td>
+<td>2002-04-19</td>
+<td>Standard Products</td>
+</tr>
+<tr>
+<td>ABB1 (CS8414)</td>
+<td>Microcontroller</td>
+<td>PIC16F73</td>
+<td>HS</td>
+<td><strong>ABB1V103</strong></td>
+<td>2005-10-04</td>
+<td>Standard Products</td>
+</tr>
+</tbody>
+</table>
+<h2>Versions</h2>
+<h3>Listed versions</h3>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Date</th>
+<th>Listed as</th>
+<th>Chip</th>
+<th>Released</th>
+<th>Not released / work copy</th>
+<th>Tested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2002|35</td>
+<td>2002-04-19</td>
+<td>ABB1 (CS8412)</td>
+<td>PIC16F73</td>
+<td>ABB1V102</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2005|38</td>
+<td>2005-10-04</td>
+<td>ABB1 (CS8414)</td>
+<td>PIC16F73</td>
+<td>ABB1V103</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Changes in each version</h2>
+<p><em>What changed, in the words of the listing, oldest first.</em></p>
+<ul>
+<li><strong>ABB1V102</strong> — 2002|35 · 2002-04-19 — <em>ABB1 (CS8412) · PIC16F73</em>: UPDATED FOR PIC16F73</li>
+<li><strong>ABB1V103</strong> — 2005|38 · 2005-10-04 — <em>ABB1 (CS8414) · PIC16F73</em>: UPDATED FOR CS8414</li>
+</ul>
+<h2>Dates found in the documents</h2>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Kind</th>
+<th>Text</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../PAGES/Year-2015.html">2015|48</a></td>
+<td>month &amp; year</td>
+<td><code>Jan.01 2015</code></td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual%20%282%29.docx">2015 - ABB1 - Manual (2).docx</a></td>
+</tr>
+<tr>
+<td><a href="../../../PAGES/Year-2015.html">2015|48</a></td>
+<td>month &amp; year</td>
+<td><code>Jan.01 2015</code></td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual.docx">2015 - ABB1 - Manual.docx</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Documents (2)</h2>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015|48</td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual%20%282%29.docx">2015 - ABB1 - Manual (2).docx</a></td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual%20%282%29.docx.md">note</a></td>
+</tr>
+<tr>
+<td>2015|48</td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual.docx">2015 - ABB1 - Manual.docx</a></td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual.docx.md">note</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Photos &amp; scans (1)</h2>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>File</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015|48</td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Information%20Sheet.jpg">2015 - ABB1 - Information Sheet.jpg</a></td>
+<td><a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Information%20Sheet.jpg.md">note</a></td>
+</tr>
+</tbody>
+</table>
+<h2>From the manuals</h2>
+<p><em>Each manual split into its sections. Text that is the same in many Ward-Beck manuals (warranty, address, standard notes) is kept once on the <a href="../../../PAGES/Boilerplate.html">Boilerplate</a> page and linked.</em></p>
+<h3>Specifications (2)</h3>
+<details><summary>Specifications — 88 words · 2015 - ABB1 - Manual (2).docx, page 1</summary><p>DIGITAL  ANALOG  Input Standard AES/EBU transformer balanced on 3 pin XLR connector (unbalanced via optional XLR/BNC adaptor)</p><p>2 inputs (L&amp;R) balanced on 1/4&quot; stereo phone jacks Input Impedance Selectable:HiZ  or 110 ohm (75 ohm via IMP-1M adaptor) greater than 20K ohm Input Level 200mVpp to max 7Vpp 18dBu  (before clip) D/A Converter 18 bit resolution</p><p>Sample Frequency Range 30kHz to 50kHz</p><p>Frequency Response 20Hz to 20kHz ±1/2 dB 20Hz to 20kHz ±1/2 dB Headphone Output 1/4&quot; stereo phone  jack  (600 ohm headphones) Audio Meters 12 LED Stereo Bargraph</p><p class="bp">Also: <a href="../../../PAGES/Boilerplate.html#bp-d598fd57bc8328e0">specs boilerplate (56 devices)</a></p></details>
+<ul>
+<li>source: <a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual%20%282%29.docx">2015 - ABB1 - Manual (2).docx</a>, p. 1</li>
+<li>also in: <a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual.docx">2015 - ABB1 - Manual.docx</a>, p. 1</li>
+</ul>
+<h3>Warranty (2)</h3>
+<details><summary>Warranty — 0 words · 2015 - ABB1 - Manual (2).docx, page 1</summary><p><em>(only shared text)</em></p><p class="bp">Also: <a href="../../../PAGES/Boilerplate.html#bp-63617240bb5bb638">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1a488a5cc38d92fe">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-045065cd9adcbfb5">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-073c30eb0adcf664">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1cbf852f43462543">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-b6240b9a7aed9a9e">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-72f55892a1c53496">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-34741163f3361dce">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-f4e5345ab11dc585">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1637977c20b2600e">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-7f976e2b41601d05">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-c1c0908fa3aad7e2">warranty boilerplate (68 devices)</a></p></details>
+<ul>
+<li>source: <a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual%20%282%29.docx">2015 - ABB1 - Manual (2).docx</a>, p. 1</li>
+</ul>
+<details><summary>Warranty — 0 words · 2015 - ABB1 - Manual.docx, page 1</summary><p><em>(only shared text)</em></p><p class="bp">Also: <a href="../../../PAGES/Boilerplate.html#bp-63617240bb5bb638">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1a488a5cc38d92fe">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-045065cd9adcbfb5">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-073c30eb0adcf664">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1cbf852f43462543">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-b6240b9a7aed9a9e">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-72f55892a1c53496">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-34741163f3361dce">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-f4e5345ab11dc585">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-1637977c20b2600e">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-7f976e2b41601d05">warranty boilerplate (67 devices)</a> · <a href="../../../PAGES/Boilerplate.html#bp-c1c0908fa3aad7e2">warranty boilerplate (68 devices)</a></p></details>
+<ul>
+<li>source: <a href="../../../viewer.html?f=Products/BUDDIES/ABB1/2015%20-%20ABB1%20-%20Manual.docx">2015 - ABB1 - Manual.docx</a>, p. 1</li>
+</ul>
+<h2>Footnotes</h2>
+<ol>
+<li>The front silk ABBFSLK2.cdr has eight status rows but only seven right-hand (ERROR mode) legends: the bottom LED, which the firmware lights for a real no-lock, has no ERROR legend. — <code>ABB1 - #Master/ABB1 - #Engineering/ABBFSLK2.cdr</code></li>
+<li>The ERROR legends skip the receiver's “slipped sample” code, so CRC, PARITY, BIPHASE and NO LOCK each sit one LED below the code that lights them. — <code>ABB1 - #Master/ABB1 - #Engineering/ABBFSLK2.cdr</code></li>
+<li>The panel title “Audio Bit Buddy ABB-1” is set in Hobo-WP; libcdr keeps it as live text, so the simulator still uses the photo for the title. — <code>ABB1 - #Master/ABB1 - #Engineering/ABBFSLK2.cdr</code></li>
+<li>libcdr places the legends of ABBFSLK2.cdr as if they were twice their size; right-aligned and centred legends had to be re-anchored by hand. — <code>ABB1 - #Master/ABB1 - #Engineering/ABBFSLK2.cdr</code></li>
+<li>ABBFSLK2.cdr is stored twice, byte-identical, in ABB1 - #Engineering and ABB1 - #Engineering/ABB1 - #ARCHIVE. — <code>ABB1 - #Master/ABB1 - #Engineering/ABB1 - #ARCHIVE/ABBFSLK2.cdr</code></li>
+<li>The earlier front silk abbfslk.CDR (1999-09-20) is a CorelDRAW 5 file whose text libcdr decodes byte-swapped (“LOCK” comes out as two CJK characters). — <code>ABB1 - #Master/ABB1 - #Engineering/abbfslk.CDR</code></li>
+<li>ABB-1SLK.CDR, the only rear-panel CorelDRAW file, holds five guide lines and no legend; the rear legend in the simulator comes from the 2010 photo. — <code>ABB1 - #Master/ABB1 - #Engineering/ABB-1SLK.CDR</code></li>
+</ol>
+<details class="json"><summary>Contents (JSON)</summary><pre>{
+ &quot;device&quot;: &quot;ABB1&quot;,
+ &quot;name&quot;: &quot;Audio Bit Buddy Portable Digital/Analog Audio Monitor&quot;,
+ &quot;category&quot;: &quot;BUDDIES&quot;,
+ &quot;year&quot;: 2015,
+ &quot;documents&quot;: [
+  {
+   &quot;file&quot;: &quot;Products/BUDDIES/ABB1/2015 - ABB1 - Information Sheet.jpg&quot;,
+   &quot;year&quot;: 2015,
+   &quot;pages&quot;: 1,
+   &quot;holds&quot;: [
+    &quot;dates&quot;
+   ]
+  },
+  {
+   &quot;file&quot;: &quot;Products/BUDDIES/ABB1/2015 - ABB1 - Manual (2).docx&quot;,
+   &quot;year&quot;: 2015,
+   &quot;pages&quot;: 1,
+   &quot;holds&quot;: [
+    &quot;dates&quot;,
+    &quot;sections&quot;
+   ]
+  },
+  {
+   &quot;file&quot;: &quot;Products/BUDDIES/ABB1/2015 - ABB1 - Manual.docx&quot;,
+   &quot;year&quot;: 2015,
+   &quot;pages&quot;: 1,
+   &quot;holds&quot;: [
+    &quot;dates&quot;,
+    &quot;sections&quot;
+   ]
+  }
+ ]
+}</pre></details><script src="../../../_catalog/wbs_reels.js" defer></script><script src="../../../_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from ABB1.md</small></div></article><script src="../../../_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
