@@ -1,0 +1,61 @@
+{
+ "source": "WBS-CUSTOM / Metal Shop catalogue",
+ "parts": [
+  {
+   "part": "ABB-M1",
+   "name": "Audio Bit Buddy Enclosure",
+   "catalogue": "AUDIO BIT BUDDY ENCLOSURE",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "ABB1"
+  },
+  {
+   "part": "ABB-M4",
+   "name": "Audio Bit Buddy Rear Panel",
+   "catalogue": "AUDIO BIT BUDDY REAR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / REAR",
+   "product": "ABB1"
+  },
+  {
+   "part": "ABB-M5",
+   "name": "Audio Bit Buddy Inner Bracket",
+   "catalogue": "AUDIO BIT BUDDY INNER BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "ABB1"
+  },
+  {
+   "part": "ABB-M6",
+   "name": "Audio Bit Buddy Battery Bracket",
+   "catalogue": "AUDIO BIT BUDDY BATTERY BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "ABB1"
+  },
+  {
+   "part": "ABB-M7",
+   "name": "Audio Bit Buddy Front Panel",
+   "catalogue": "AUDIO BIT BUDDY FRONT PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / FRONT",
+   "product": "ABB1"
+  },
+  {
+   "part": "ABS-FRONT",
+   "name": "ABS-1 Front Panel",
+   "catalogue": "ABS-1 FRONT PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / FRONT",
+   "product": "ABS1"
+  },
+  {
+   "part": "ABS-REAR",
+   "name": "ABS-1 Rear Panel",
+   "catalogue": "ABS-1 REAR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / REAR",
+   "product": "ABS1"
+  }
+ ]
+}
