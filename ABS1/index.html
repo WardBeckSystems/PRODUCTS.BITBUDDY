@@ -6,8 +6,11 @@ body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Couri
 .sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
   padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
   box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
-.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
-  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
 .top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
 a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
 h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
@@ -28,10 +31,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
-img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -40,7 +42,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
 </style><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="https://wardbecksystems.github.io/WBSps.ca/index.html">Index</a><a href="https://wardbecksystems.github.io/WBSps.ca/Home.html">Wiki home</a><a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Timeline.html">Timeline</a><a href="https://wardbecksystems.github.io/WBSps.ca/search.html">Search</a><a href="https://wardbecksystems.github.io/WBSps.ca/status.html">Status</a></div><h1>ABS1 — Audio Bit Spitter Portable Digital/Analog Audio Generator</h1>
-<p><strong>▶ <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=abs1">Open the ABS1 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<p><strong>▶ <a href="../SIMULATION/?plugin=abs1">Open the ABS1 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +61,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Try it</td>
-<td><a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=abs1">full simulation: ABS1</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=ABS1">KiCad symbol generator</a> · <a href="../../../_packages/ABS1.zip">download package (zip)</a></td>
+<td><a href="../SIMULATION/?plugin=abs1">full simulation: ABS1</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=ABS1">KiCad symbol generator</a> · <a href="https://github.com/WardBeckSystems/PRODUCTS.BITBUDDY/archive/refs/heads/main.zip">download package (zip)</a></td>
 </tr>
 <tr>
 <td>Earliest dated evidence</td>
@@ -79,22 +81,22 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="../../../DOCUMENTS/RAW%20Photos/2021%20Information%20sheets/index.html">DOCUMENTS/RAW Photos/2021 Information sheets</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.BITBUDDY">PRODUCTS.BITBUDDY</a></td>
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="index.html">Products/BUDDIES/ABS1</a></td>
+<td>Products/BUDDIES/ABS1</td>
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="../../METERING/SLM/index.html">Products/METERING/SLM</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.SLM">Products/METERING/SLM</a></td>
 </tr>
 </tbody>
 </table>
 <h2>Connections</h2>
 <p><em>What it is made of and what it is part of.</em></p>
 <div class="wbs-conn"><div class="wbs-face"><div class="wbs-live" data-m="ABS1" data-n="Audio Bit Spitter Portable Digital/Analog Audio Generator" data-cat="BUDDIES"></div><svg class="wbs-panel" data-m="ABS1" data-n="Audio Bit Spitter Portable Digital/Analog Audio Generator" data-cat="BUDDIES" role="img" aria-label="ABS1 front panel (drawn from the simulator's layout)"></svg></div><div class="wbs-main"><div class="wbs-spice"></div><script type="application/json" class="wbs-spice-data">{"code":"ABS1","title":"Audio Bit Spitter Portable Digital/Analog Audio Generator","rto":null,"parts":[],"parents":[{"label":"SLM","href":"SLM.html","note":"on 4 drawings with it: Series Stereo Loudness M"},{"label":"microDriver","href":"microDriver.html","note":"on 4 drawings with it: Miniature Stereo Headpho"}]}</script></div></div>
-<script src="index.html"></script><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/2015%20-%20ABS1%20-%20Information%20Sheet.jpg"><img loading="lazy" src="2015%20-%20ABS1%20-%20Information%20Sheet.jpg" alt="" data-f="Products/BUDDIES/ABS1/2015 - ABS1 - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">2015 - ABS1 - Information Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20BitKit%20Marketing%20Sheet.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/DOCUMENTS/main/RAW%20Photos/2021%20Information%20sheets/19xx%20-%20DOC%20-%20BitKit%20Marketing%20Sheet.jpg" alt="" data-f="DOCUMENTS/RAW Photos/2021 Information sheets/19xx - DOC - BitKit Marketing Sheet.jpg" data-size="320" onerror="wbsOff(this)">19xx - DOC - BitKit Marketing Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20Commonly%20Requested%20Parts%20_%20Accessories.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/DOCUMENTS/main/RAW%20Photos/2021%20Information%20sheets/19xx%20-%20DOC%20-%20Commonly%20Requested%20Parts%20_%20Accessories.jpg" alt="" data-f="DOCUMENTS/RAW Photos/2021 Information sheets/19xx - DOC - Commonly Requested Parts _ Accessories.jpg" data-size="320" onerror="wbsOff(this)">19xx - DOC - Commonly Requested Parts _ Accessories.jpg</a></div>
+<script src="https://wardbecksystems.github.io/WBSps.ca/PAGES/wbs_spice.js"></script><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/2015%20-%20ABS1%20-%20Information%20Sheet.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.BITBUDDY/main/ABS1/2015%20-%20ABS1%20-%20Information%20Sheet.jpg" alt="" data-f="Products/BUDDIES/ABS1/2015 - ABS1 - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">2015 - ABS1 - Information Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20BitKit%20Marketing%20Sheet.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.BITBUDDY/main/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20BitKit%20Marketing%20Sheet.jpg" alt="" data-f="DOCUMENTS/RAW Photos/2021 Information sheets/19xx - DOC - BitKit Marketing Sheet.jpg" data-size="320" onerror="wbsOff(this)">19xx - DOC - BitKit Marketing Sheet.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20Commonly%20Requested%20Parts%20_%20Accessories.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.BITBUDDY/main/ABS1/19xx%20-%20ABS1%20-%20DOC%20-%20Commonly%20Requested%20Parts%20_%20Accessories.jpg" alt="" data-f="DOCUMENTS/RAW Photos/2021 Information sheets/19xx - DOC - Commonly Requested Parts _ Accessories.jpg" data-size="320" onerror="wbsOff(this)">19xx - DOC - Commonly Requested Parts _ Accessories.jpg</a></div>
 
 <p><a id="software"></a></p>
 <h2>Software</h2>
@@ -315,56 +317,4 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 <li>In the libcdr reading of ABS1SSGR.CDR every odd-length legend loses its last letter (RIGHT, AES/EBU, REF INPUT, AUDIO LEVEL…). — <code>ABS1 - #Master/ABS-1 - Bit Spitter - #Engineering/ABS1SSGR.CDR</code></li>
 <li>ABS1SSGR.CDR (1998-10-14) holds the front plate twice, as two ink separations, plus the rear; the earlier ABS1SS.CDR (1998-01-09) holds one front and the rear. — <code>ABS1 - #Master/ABS-1 - Bit Spitter - #Engineering/ABS1SS.CDR</code></li>
 <li>The drill crosshairs, bars and LOCK bracket that survive in ABS1SSGR.CDR line up with the manual's panel drawing. — <code>ABS1 - #Master/ABS-1 - Bit Spitter - #Engineering/ABS1SSGR.CDR</code></li>
-</ol>
-<details class="json"><summary>Contents (JSON)</summary><pre>{
- &quot;device&quot;: &quot;ABS1&quot;,
- &quot;name&quot;: &quot;Audio Bit Spitter Portable Digital/Analog Audio Generator&quot;,
- &quot;category&quot;: &quot;BUDDIES&quot;,
- &quot;year&quot;: 2015,
- &quot;documents&quot;: [
-  {
-   &quot;file&quot;: &quot;Products/BUDDIES/ABS1/2015 - ABS1 - Information Sheet.jpg&quot;,
-   &quot;year&quot;: 2015,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/BUDDIES/ABS1/2015 - ABS1 - Manual (2).docx&quot;,
-   &quot;year&quot;: 2015,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;,
-    &quot;modules&quot;,
-    &quot;sections&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/BUDDIES/ABS1/2015 - ABS1 - Manual.docx&quot;,
-   &quot;year&quot;: 2015,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;,
-    &quot;modules&quot;,
-    &quot;sections&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/BUDDIES/ABS1/19xx - ABS1 - DOC - BitKit Marketing Sheet.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;
-   ]
-  },
-  {
-   &quot;file&quot;: &quot;Products/MICRO SERIES/microDriver/19xx - microDriver - DOC - Commonly Requested Parts _ Accessories.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: [
-    &quot;dates&quot;
-   ]
-  }
- ]
-}</pre></details><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/libcontrol.css"><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/react.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/react-dom.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/libcontrol.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_live_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from ABS1.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
+</ol><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/libcontrol.css"><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/react.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/react-dom.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/libcontrol/libcontrol.js"></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_live_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from ABS1.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=875e922b"></script></body></html>

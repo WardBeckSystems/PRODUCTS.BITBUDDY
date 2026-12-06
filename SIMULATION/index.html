@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="device_pages_home.py">
+<title>PRODUCTS.BITBUDDY simulations</title></head>
+<body><p id="wait" style="font:14px system-ui;padding:40px;text-align:center">Loading the simulator…
+<a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=abb1">open it on WBSps.ca</a></p>
+<script>
+/* The archive's one simulator core (WBSps.ca/siumulation.html, same origin), run here on this repo's own plugins:
+   SIM_HERE tells it to list only PRODUCTS.BITBUDDY's simulations, load them from this folder, and link this repo's device pages.
+   Written by tools/device_pages_home.py. */
+(async () => {
+  const core = "https://wardbecksystems.github.io/WBSps.ca/", here = {"repo": "PRODUCTS.BITBUDDY", "pages": {"ABB1": "../ABB1/", "ABS1": "../ABS1/"}};
+  here.dir = new URL('./', location.href).href;
+  for (const k in here.pages) here.pages[k] = new URL(here.pages[k], location.href).href;
+  try {
+    const r = await fetch(core + 'siumulation.html', {cache: 'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    let t = await r.text();
+    t = t.replace(/<head>/i, '<head><base href="' + core + '"><script>window.SIM_HERE=' + JSON.stringify(here) + '<\/script>');
+    document.open(); document.write(t); document.close();
+  } catch (e) { document.getElementById('wait').insertAdjacentText('afterbegin', 'The simulator core could not load (' + e.message + '). '); }
+})();
+</script></body></html>
