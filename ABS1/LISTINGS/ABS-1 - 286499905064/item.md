@@ -8,4 +8,4 @@ _Ward Beck Systems Audio Bit Spitter ABS1_
 - Seen on: eBay
 - Link: https://www.ebay.com/itm/286499905064
 
-![ABS-1 - Audio Bit Spitter ABS1 - 286499905064 - 01.jpg](<ABS-1 - Audio Bit Spitter ABS1 - 286499905064 - 01.jpg>)
+![ABS-1 - Audio Bit Spitter ABS1 - 286499905064 - 01.jpg](<286499905064 - 01.jpg>)
